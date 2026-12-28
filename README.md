@@ -16,6 +16,10 @@ Let $G$ be a connected noncompact simple real Lie group with finite center. Writ
 
 Theorem A and Corollary D address [Connell, McReynolds and Wang, Conjectures 1 and 2](https://arxiv.org/pdf/2504.18923#page=2), respectively, without requiring finite generation. The question of equality at the threshold for dense nonlattices in higher rank is separate.
 
+Our [earlier paper on ends, Theorem F](https://doi.org/10.5281/zenodo.25672476), gives the bound $d-r$ or better when the Cartan projection escapes every bounded neighborhood of the Weyl translates of one root hyperplane. Theorem A requires no such escape. Sections 5 and 6 adapt the earlier projection and centralizer arguments and give the proofs in full.
+
+Example E realizes the orthogonal cusp model of that paper’s Section 9.1 up to central isogeny and commensurability. [Koch and Schwermer](https://doi.org/10.1515/forum-2023-0422) describe the arithmetic boundary components. Section 13 gives the quaternion construction and computes the subgroup’s homological dimension directly.
+
 ## Reading the proof
 
 Sections 3–4 establish localization by moving the lifted skeleton toward chambers at infinity. Sections 5–7 analyze the thin part through the poset of unipotent subgroups that meet the discrete group in uniform lattices. The dimension inequality in Lemma 7.2 is essential. Example 7.3 exhibits a radical inside a lattice span whose intersection with the lattice is too small.
