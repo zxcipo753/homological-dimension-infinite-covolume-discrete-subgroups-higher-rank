@@ -1,0 +1,33 @@
+{
+  "title": "Homological dimension and horospherical lattices in simple Lie groups",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "For every connected noncompact simple real Lie group G with finite center, with symmetric space X = G/K of dimension d and real rank r, and every torsion-free discrete Zariski-dense subgroup Γ < G of infinite covolume, we prove hd_ℤ(Γ) ≤ d − r for all real ranks and all real forms, including complex simple groups viewed as real groups, with arbitrary left ℤ[Γ]-module coefficients and no finite generation hypothesis. In rank at least two we show, without assuming density, that nonzero homology above d − r forces a lattice in the full unipotent radical of a proper real parabolic. The theorem of Benoist and Miquel then gives the bound in the dense case. The proof moves cycles into arbitrarily thin regions and recovers a rational parabolic radical from the action of a lattice normalizer. The bound holds for every infinite-index subgroup of a torsion-free uniform lattice. For a nonuniform ambient lattice in SL₄(ℝ) we give an infinite-index subgroup of homological dimension 8 > 6.",
+  "keywords": [
+    "homological dimension",
+    "discrete subgroups",
+    "symmetric spaces",
+    "horospherical lattices",
+    "unipotent radicals",
+    "local coefficients"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/homological-dimension-infinite-covolume-discrete-subgroups-higher-rank",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

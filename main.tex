@@ -1,0 +1,2253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.25in,height=9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Homological dimension and horospherical lattices in simple Lie groups},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Homological dimension and horospherical lattices}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}[mainthm]{Corollary}
+\newtheorem{mainex}[mainthm]{Example}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\hd}{\operatorname{hd}_{\mathbb Z}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\secref}[1]{\S\ref{sec:#1}}
+\title{Homological dimension and horospherical lattices\\in simple Lie groups}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every connected noncompact simple real Lie group \(G\) with finite center,
+with symmetric space \(X=G/K\) of dimension \(d\) and real rank \(r\), and
+every torsion-free discrete Zariski-dense subgroup \(\Gamma<G\) of infinite
+covolume, we prove \(\hd(\Gamma)\le d-r\) for all real ranks and all real forms,
+including complex simple groups viewed as real groups, with arbitrary left
+\(\Z[\Gamma]\)-module coefficients and no finite generation hypothesis.
+In rank at least two we show, without assuming density, that nonzero homology
+above \(d-r\) forces a lattice in the full unipotent radical of a proper real
+parabolic. The theorem of Benoist and Miquel then gives the bound in the
+dense case. The proof moves cycles into arbitrarily thin regions and recovers
+a rational parabolic radical from the action of a lattice normalizer.
+The bound holds for every infinite-index subgroup of a torsion-free uniform
+lattice. For a nonuniform ambient lattice in \(\mathrm{SL}_4(\R)\) we give
+an infinite-index subgroup of homological dimension \(8>6\).
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+For a torsion-free discrete group acting by isometries on a
+\(d\)-dimensional symmetric space of noncompact type, noncompactness
+of the quotient excludes homology in degree \(d\) with all local coefficients. How many more
+degrees does
+infinite volume exclude? In a simple group of real rank \(r\), an Iwasawa
+decomposition singles out the number
+\[
+             n=d-r=\dim N_{\max},
+\]
+where \(N_{\max}\) is a maximal unipotent subgroup. A uniform lattice in
+\(N_{\max}\) has homological dimension \(n\), as its compact nilmanifold
+shows. Our aim is to exclude larger dimensions for Zariski-dense groups
+even when their quotients have arbitrarily small injectivity radius.
+
+Throughout, \(G\) is a connected noncompact simple real Lie group with
+finite center, \(K\) is maximal compact, and \(X=G/K\).
+Zariski density refers to the adjoint image in the real algebraic adjoint
+group. For a discrete group \(\Gamma\) we use the convention
+\begin{equation}\label{eq:hd}
+ \hd(\Gamma)=\inf\{j\ge0: H_i(\Gamma;M)=0 \text{ for every } i>j
+                \text{ and every left } \Z[\Gamma]\text{-module }M\}.
+\end{equation}
+
+\begin{mainthm}\label{thm:A}
+Let \(\Gamma<G\) be torsion-free, discrete, Zariski dense and of infinite
+covolume. Then \(\hd(\Gamma)\le d-r\).
+\end{mainthm}
+
+A \emph{horospherical lattice} will mean a uniform lattice in the full
+unipotent radical of a proper real parabolic subgroup, using its connected
+lift in a finite central cover. In particular a discrete subgroup of a
+proper subspace of a vector radical does not suffice.
+
+\begin{mainthm}[Horospherical obstruction]\label{thm:B}
+Suppose \(r\ge2\) and \(\Gamma<G\) is torsion-free, discrete and of
+infinite covolume. If \(H_i(\Gamma;M)\ne0\) for some \(i>d-r\) and some
+left \(\Z[\Gamma]\)-module \(M\), then \(\Gamma\) contains a horospherical
+lattice.
+\end{mainthm}
+
+There is no finite generation hypothesis in either theorem.
+For a Zariski-dense subgroup in Theorem~\ref{thm:B}, the arithmeticity
+theorem of Benoist and Miquel \cite{BM} would force finite covolume.
+This is the only use of Zariski density in the proof of
+Theorem~\ref{thm:A}. In rank one the bound follows directly from
+noncompactness.
+
+Write \(Y=\Gamma\backslash X\) and
+\(Y_{<e}=\{y\in Y:\operatorname{inj}_Y(y)<e\}\).
+We identify \(M\) with the associated local system on \(Y\).
+The geometric step has the following form.
+
+\begin{mainthm}[Localization]\label{thm:C}
+Under the group and volume hypotheses of Theorem~\ref{thm:B}, for every
+compact \(D\subset Y\), every \(e>0\), every \(i>n\) and every \(M\), inclusion
+induces a surjection
+\[
+                H_i(Y_{<e}\setminus D;M)\longrightarrow H_i(Y;M).
+\]
+\end{mainthm}
+
+\begin{maincor}\label{thm:D}
+If \(\Lambda<G\) is a torsion-free uniform lattice, then every infinite-index
+subgroup \(\Gamma\le\Lambda\) satisfies \(\hd(\Gamma)\le d-r\).
+\end{maincor}
+\begin{proof}
+The corresponding cover has infinite volume and inherits the positive
+lower bound for the injectivity radius of the compact base. Take \(e\)
+smaller than this bound in Theorem~\ref{thm:C}. In rank one use
+top-dimensional duality.
+\end{proof}
+
+\begin{mainex}\label{thm:E}
+There is a torsion-free nonuniform lattice in \(\mathrm{SL}_4(\R)\)
+with an infinite-index subgroup \(\Pi_0\) satisfying
+\[
+                   \hd(\Pi_0)=8=d-1>6=d-r .
+\]
+\end{mainex}
+
+The example in \secref{counterexample} lies in a block parabolic. It attains the
+noncompact upper bound and shows why the uniformity assumption in
+Corollary~\ref{thm:D} matters. The proof does not decide whether equality at \(d-r\) can
+occur for a dense nonlattice in higher rank.
+
+\subsection{Relation to earlier work}
+
+In the finite-center setting, Theorem~\ref{thm:A} and
+Corollary~\ref{thm:D} give the bounds asked for in Conjectures~1 and~2
+of Connell, McReynolds and Wang \cite{CMW}, respectively, including
+infinitely generated subgroups. Their Question~1 concerns the endpoint.
+For comparison, the Borel--Serre dimension formula \cite{BS} for
+torsion-free arithmetic lattices uses the rational rank. Restriction
+of a resolution gives the desired bound for subgroups when that rank
+equals \(r\). In Example~\ref{thm:E} the rational rank is only one.
+
+The natural flow discussed in \cite[Theorem~1.1]{CMW} gives surjectivity
+from the thin part starting at a critical index. The index estimates in
+\cite[Theorems~1.4 and~1.5]{CMW} use a regular extremizing direction
+or regularity of the limit cone. The dimension estimates in their
+Corollaries~1.6 and~1.7 also require a positive lower bound on injectivity
+radius. Their Remark~3 asks how much homology can persist in thin
+regions at infinity. Theorem~\ref{thm:C} fixes the threshold by the
+real rank. Theorem~\ref{thm:B} identifies a necessary group-theoretic
+condition for any class above that threshold to persist.
+
+For infinite-index subgroups of torsion-free uniform lattices, Xuyang
+Peng \cite[Theorem~3.4]{XP} obtains the bound \(d-2\) in higher rank
+and, when \(r\ge3\), vanishing in degree \(d-2\) for submodules of
+permutation modules. Wu and Peng treat rank two in
+\cite[Theorem~2 and Corollary~3]{WP2}. Their results on ends
+\cite[Theorems B, C and E]{WP} give the dense bound \(d-2\), integral
+localization in codimension two for \(r\ge3\), and control of thin
+homology in the absence of unipotents. Fr\k{a}czyk and Lowe
+\cite[p.~4]{FL} announce further work on homological vanishing in
+infinite volume. These comparisons are for context. We prove the
+localization, incidence and descent assertions below using published
+results only.
+
+\subsection{Outline of the proof}
+
+The three difficulties occur in succession.
+First, a homotopy that pushes each simplex out of a compact set can
+bring infinitely many distant simplices back through it. A primitive
+defined by integrating a compactly supported cocycle along such a
+homotopy need not have compact support. In \secref{escape} we use decay of
+spherical averages to find maximal flats that project properly and
+avoid prescribed compact sets. In \secref{localization} compatible choices of
+chambers give a homotopy on the \((r-1)\)-skeleton with both support
+properties. Poincar\'e duality then gives Theorem~\ref{thm:C}.
+
+Second, a thin point may have several small elements, with both
+semisimple and unipotent parts. In \secref{incidence} we filter chains of
+latticed unipotent groups by their smallest member. The upper link
+either contracts or reduces to a similar problem in a smaller
+semisimple group. This accounts for the dimensions of all the flags
+at once. In \secref{thin} a centralizer estimate eliminates the flags
+involving semisimple elements in the required range.
+
+Finally, the normalizer estimate in \secref{span} gives a lattice
+\(\Gamma\cap U\) in a unipotent group \(U\) containing a full
+parabolic radical. That radical could meet the lattice in too small
+a subgroup, as Example~\ref{ex:irrational} illustrates. A strict
+dimension inequality for the normalizer is the additional information
+we use. In \secref{rationality} we take field conjugates inside the rational
+Lie algebra of the lattice. For many roots, derivations recover the
+ambient grading (\secref{gradings}). For type \(A\), two matrix actions
+on a common bracket space force a dimension loss if a conjugate is
+not parabolic (\secref{rectangles}). The remaining cases use a simple factor
+of a Levi subgroup or a split central direction (\secref{remaining}).
+We conclude in \secref{conclusion}. The appendix gives an equivalent finite
+lifting formulation of the coefficient condition in \eqref{eq:hd}.
+
+
+\section{Coefficients and lattice spans}\label{sec:conventions}
+
+The projection to the adjoint group has finite kernel and is proper.
+It embeds \(\Gamma\) discretely, preserves the symmetric space and
+preserves finiteness of covolume. We work in the adjoint group until
+\secref{conclusion}. The action preserves orientation by connectedness.
+The stabilizers in \(\Gamma\) are finite and hence trivial. As \(X\)
+is contractible, ordinary homology on \(Y\) with the local system \(M\)
+computes \(H_*(\Gamma;M)\). For example one can use cellular chains of
+\(X\) as a free right resolution with \(xg=g^{-1}x\) and tensor over the
+group ring with the left module \(M\). We use group homology and the
+extension spectral sequence as in \cite[Chapters III and VII]{Br}.
+By Poincar\'e duality with local coefficients \cite{Bredon},
+\[
+        H_i(Y;M)\simeq H_c^{d-i}(Y;M).
+\]
+In particular \(H_d(Y;M)=0\) for noncompact \(Y\), since a nonzero
+parallel section has support the entire connected manifold.
+
+For a real algebraic group \(L\) let \(s(L)\) denote its dimension modulo a maximal compact.
+Its identity component modulo a maximal compact is contractible by the usual Lie group
+decomposition. A free proper action of a discrete group on a contractible \(m\)-manifold
+gives homological dimension at most \(m\). All subgroups of \(\Gamma\) therefore have a
+finite upper bound \(d\). For a subgroup \(E\le\Gamma\), an upper bound on homological
+dimension for a finite-index subgroup \(E_0\le E\) passes to \(E\). Embed a module in the
+coinduction of its restriction, which equals induction for finite index. Above the bound for
+the subgroup, Shapiro's lemma makes each homology group a quotient of the next one with
+coefficients in the cokernel. Iterate past the finite upper bound.
+Section~\ref{sec:incidence} uses the same observation on relative chains.
+Here the embedding sends \(m\) to the function \(x\mapsto xm\) on \(E\)
+with values in the restricted module. Thus it is injective even if the
+index is not invertible on the coefficient module.
+
+In a real unipotent matrix group a discrete subgroup is a uniform lattice in its real
+algebraic closure \cite{Ra}. This connected group is called its lattice span. Its Lie
+algebra is the real span of the logarithms. Their rational span defines the Malcev rational
+structure. A connected subgroup is latticed by intersection precisely when its Lie algebra
+is rational for that structure. A normalizer of the discrete group acts rationally on the
+span and preserves the absolute value of the volume determinant. The same holds on lower
+central terms, which are rational. Exponential and logarithm are polynomial inverses here.
+
+We use the same letter for an algebraic group and its group of real
+points when the field is clear. We distinguish algebraic connectedness
+from the ordinary identity component \(H(\R)^0\) when passing to
+discrete subgroups. Lower-case Fraktur letters denote Lie algebras.
+In a real parabolic the word \emph{radical} below always means
+\emph{unipotent radical}. Its Lie algebra is the sum of the positive
+degrees of a parabolic grading. We use standard facts on real reductive
+groups and their root systems as in \cite{Bo,Bou,He}.
+
+\section{Escape of maximal flats}\label{sec:escape}
+
+For the proof of Theorem~\ref{thm:C}, assume \(r\ge2\) and
+\(\operatorname{vol}(Y)=\infty\). A maximal flat in \(X\) determines an
+apartment, its unit sphere at infinity. Write \(p:X\to Y\) for the
+covering map and \(o=K\). Call a flat or a sector \emph{proper} if
+the restriction of \(p\) to it is proper. We need to find flats
+specified by pairs of chambers. The first step is to estimate a return
+probability for a single chamber.
+
+\subsection{Boundary facts used in the construction}\label{sec:boundary}
+
+We use the Cartan and Iwasawa decompositions and the Tits boundary of a symmetric space
+\cite{He,E,BH}. The chamber space \(\mathcal B=G/P\) for a minimal parabolic is a compact
+smooth flag manifold. A closed chamber in the Tits boundary is a spherical simplex of
+dimension \(r-1\). Write \(\nu_x\) for the invariant probability of the stabilizer of \(x\in
+X\) on \(\mathcal B\). These are positive smooth measures, equivariant in \(x\). For each
+\(b<\infty\) there is a uniform constant \(C_b\) with
+\begin{equation}\label{eq:comparison}
+\nu_z\le C_b\nu_x\qquad(d(x,z)\le b).
+\end{equation}
+Move \(x\) to the origin and use representatives for \(z\) in a compact subset of \(G\). The
+Jacobians of their actions on the compact flag manifold are uniformly bounded.
+
+For \(H\) in the closed positive chamber of a fixed maximal split Lie algebra \(\mathfrak
+a\), write \(x_H(C)\) for the point at parameter \(H\) in the sector from \(x\) to the
+chamber \(C\). Thus at the origin it is \(k\exp H\,K\) when \(C=kP\). The sector is
+Euclidean. For the same \(C,H\),
+\begin{equation}\label{eq:rays}
+d(x_H(C),z_H(C))\le d(x,z).
+\end{equation}
+Indeed the equal-speed rays to the same ideal point are asymptotic, and their distance is
+convex and bounded above, hence nonincreasing. This applies also to any ideal point on a
+chamber wall.
+
+Opposite ordered chambers form the open full-measure orbit in \(\mathcal B^2\) by the Bruhat
+decomposition. An opposite pair determines a unique maximal flat, written \(F(C,C')\). This
+follows also from the stabilizer \(MA\) of the ordered pair, with \(A=\exp\mathfrak a\) and
+\(M=Z_K(A)\), preserving the standard flat. The pair parametrizes the flat with its chosen
+chamber, and its other chambers are labelled equivariantly by the finite Weyl group. Each
+such label, for independent \(C,C'\) of law \(\nu_x\), has marginal law \(\nu_x\), by
+invariance and transitivity. The distance from \(x\) to \(F(C,C')\) is finite almost surely
+and has a distribution independent of \(x\).
+
+We use the spherical metric in each apartment. A pair of points at Tits distance less than
+\(\pi\) has a unique shortest arc, given by the great-circle arc in any common apartment.
+This is the CAT(1) property. On a finite union of closed chambers the endpoint-to-ray map,
+evaluated at finite time with basepoint varying in \(X\), is continuous. On one apartment
+this follows from convergence of rays in a flat and~\eqref{eq:rays}, or from the cone
+topology on the boundary of a proper CAT(0) space. Finitely many such descriptions agree on
+intersections. We use the Tits metric for constructing arcs and only the cone topology for
+evaluating rays.
+
+\subsection{Spherical averages}\label{sec:averages}
+
+\begin{lemma}\label{lem:decay}
+Let \(L\subset Y\) be compact and \(a>0\). For \(H\in\overline{\mathfrak a^+}\) and
+\(\operatorname{inj}(p x)\ge a\) we have
+\begin{equation}\label{eq:decay}
+\nu_x\{C:p(x_H(C))\in L\}\le C_{a,L}\exp(-\eta\|H\|)
+\end{equation}
+for some \(\eta>0\) depending only on \(G\) and the metric.
+\end{lemma}
+\begin{proof}
+Define \(T_H f(px)=\int f(p(x_H(C)))\,d\nu_x(C)\). In \(L^2(\Gamma\backslash G)\) this is
+the compression of right translation by \(\exp H\) to \(K\)-fixed vectors, with probability
+Haar measure on the fiber. There is no nonzero invariant vector since the quotient has
+infinite volume. The spherical matrix coefficient estimate of Oh \cite[Theorem~1.1]{Oh}
+gives
+\[
+                        \|T_H\|_{2\to2}\le C e^{-\eta\|H\|}.
+\]
+For a simple adjoint real group of rank at least two the subgroup generated by unipotent
+one-parameter groups is the connected group. Thus the no-invariant-vector hypothesis of that
+estimate is satisfied.
+
+If one uses the estimate on all real points of the algebraic adjoint group, induce the
+representation from its identity component of finite index. Its restriction is a finite sum
+of twists, still without invariant vectors for the identity component. A vector fixed by the
+connected-group maximal compact has bounded compact-type dimension in this induced
+representation, at most the component index.
+
+For a complex simple group one may equivalently apply the estimate over the local field
+\(\mathbb C\). Choose a maximal strongly orthogonal set containing the highest restricted
+root \(\alpha\). The associated rank-one spherical bound is at most
+\(C(1+\alpha(H))e^{-c\alpha(H)}\), the other factors are at most one, and the highest root
+has strictly positive coefficients on every simple root. Compactness on the unit chamber
+gives \(\alpha(H)\ge c'\|H\|\). This explains the uniform exponential form, including walls.
+
+To pass to a point fix \(0<b<\min(1,a/2)\). Every \(z\in B(x,b)\) has
+by~\eqref{eq:comparison}--\eqref{eq:rays}
+\[
+   \nu_x\{C:p(x_H(C))\in L\}\le C_b T_H{\bf1}_{N_b(L)}(pz),
+\]
+where \(N_b\) denotes closed metric neighborhood. The ball projects injectively with model
+volume \(v_b\). Integrate and use Cauchy--Schwarz to obtain~\eqref{eq:decay} with constant
+\(C_b C v_b^{-1/2}\operatorname{vol}(N_b(L))^{1/2}\). All closed bounded neighborhoods of
+compact sets here are compact.
+\end{proof}
+
+\begin{proposition}\label{prop:flats}
+For \(\nu_x^2\)-almost every pair \(C,C'\) the flat \(F(C,C')\)
+is defined and proper. For any compact \(L\subset Y\) and \(a>0\),
+the probability that its projection meets \(L\) tends to zero as
+\(px\) leaves compact subsets of the \(a\)-thick part of \(Y\).
+\end{proposition}
+\begin{proof}
+For the random flat through \(x\) with rotation uniform in its compact isotropy, take a
+Euclidean 1-net of polynomial counting growth in each of its finitely many Weyl sectors.
+Each point in this count has the corresponding distribution of \(x_H(C)\), even in a
+different Weyl sector. A hit of \(L\) is detected by a hit of \(N_1(L)\) at the net, by the
+Euclidean metric on flats. Summing~\eqref{eq:decay} gives a tail tending to zero beyond
+radius \(R\), uniformly for \(\operatorname{inj}(px)\ge a\). For bounded radius there can be
+no hit when \(px\) leaves a sufficiently large compact set. We have proved both assertions
+below.
+
+\begin{enumerate}
+\item For each \(x\), almost every flat through it is proper. Use
+\(a<\operatorname{inj}(px)\), the summable tail for each member of a countable compact
+exhaustion, and continuity on closed bounded flat balls.
+\item For each fixed compact \(L\), the probability of hitting \(L\) tends to zero uniformly
+as \(px\) escapes compact sets with injectivity radius at least \(a\).
+\end{enumerate}
+
+The analogous assertions for \(F(C,C')\) with two independent chambers require a change of
+distribution. First, almost every such flat is proper. Indeed integrating the first
+assertion over basepoints of \(X\) shows that Haar-almost every \(g\in G\) has \(gA K\)
+proper, by disintegration over \(G/K\). Properness is measurable by compact exhaustion and
+countable nets. The property is constant on fibers of \(G\to G/MA\), so it holds in the
+smooth measure class of the opposite orbit. This is the class of the independent pair
+distribution by positivity of its density.
+
+For the avoidance assertion move \(x\) to the origin by a frame. Represent opposite pairs by
+\(gMA\). Given \(\delta>0\), choose a compact set \(Q\subset G\) of representatives whose
+image has probability \(>1-\delta\), by exhaustion. If a flat from \(Q\) hits \(L\), the
+point of the hit belongs to a sector from \(go\) based at a Weyl-labelled chamber of this
+pair in origin coordinates. By~\eqref{eq:rays} the corresponding sector from \(o\) hits
+\(N_B(L)\) after returning to the original frame, where \(B=\max_{g\in Q}d(o,go)\). Each of
+the finitely many chamber marginals has law \(\nu_x\) \emph{before} restricting to \(Q\).
+The union bound and the preceding sector estimate bound the limsup by \(\delta\). Letting
+\(\delta\) decrease proves
+\begin{equation}\label{eq:escape}
+\Pr_{\nu_x^2}\{p(F(C,C'))\cap L\ne\varnothing\}\longrightarrow 0
+        \quad(px\to\infty,\ \operatorname{inj}(px)\ge a).
+\end{equation}
+No lower bound on injectivity radius along the apartment has been used.
+\end{proof}
+
+\section{Localization with arbitrary local coefficients}\label{sec:localization}
+
+Fix \(k=r-1\) and a locally finite triangulation of \(Y\) by simplices whose \emph{lifts}
+have diameter at most 1. Choose a locally finite cover by evenly covered normal balls with
+lifts of diameter less than the required mesh, and a triangulation subordinate to the cover.
+Use a finer prescribed mesh when necessary. We construct a \(\Gamma\)-equivariant map
+\(\xi\) from the lifted \(k\)-skeleton to the spherical building. For a lifted simplex
+\(\sigma\), let \(x_\sigma\) be a chosen vertex in it, chosen compatibly with translations.
+The image of each simplex will lie in a finite union of chambers bounding proper sectors,
+and in positive dimension we choose these sectors in proper flats. For vertices we require a
+proper sector from the vertex. In addition, given a compact set \(L\) and \(a>0\), for every
+simplex sufficiently far out whose vertices have projected injectivity radius at least
+\(a\), \emph{all} rays from its points \(x\) towards \(\xi(x)\) will miss \(p^{-1}L\).
+
+The choices must agree on shared faces. We give the uniform selection argument, including
+the exceptional conditional probabilities.
+
+\subsection{Chamber lists}\label{sec:lists}
+
+Let \(W_0\) be the Weyl group. For an opposite pair \(C,C'\) let \(\mathcal L(C,C')\) be the
+list of all \(|W_0|\) closed chambers in its apartment. Start each vertex list with one
+chamber. At a \(j\)-simplex, \(1\le j\le k\), concatenate the lists of its facets and choose
+one new chamber \(C'\) opposite every chamber \(C\) in that concatenation. The new list is
+the concatenation of all \(\mathcal L(C,C')\). Thus \(m_0=1,\ m_j=(j+1)|W_0|m_{j-1}\) bound
+the sizes. Let \(N=\max_{1\le j\le k}(j+1)m_{j-1}\). Lists can be viewed as unordered with
+repetitions.
+
+First define a \(\Gamma\)-invariant conull set \(\mathcal G_0\) of chambers whose sectors
+are proper from any basepoint. Properness from one fixed point suffices by~\eqref{eq:rays},
+and \secref{escape} gives conullity. Recursively retain in \(\mathcal G_h\subset\mathcal
+G_{h-1}\) those \(C\) for which almost every \(C'\) is opposite, gives a proper flat and has
+\(\mathcal L(C,C')\subset\mathcal G_{h-1}\). These sets are measurable and conull by Fubini,
+the proper-pair assertion, and the marginal laws in \secref{escape}. The meaning of null
+sets does not depend on the basepoint by~\eqref{eq:comparison}. A \(j\)-simplex will have
+its list in \(\mathcal G_{k-j}\). This alone permits the choice at an arbitrary simplex once
+the facet lists have been chosen.
+
+We strengthen these choices far out. Put \(C_*=C_1\) from~\eqref{eq:comparison}, enlarged to
+at least 1. Choose small numbers \(\epsilon_j>0\), \(0\le j\le k\), with \(\epsilon_0<1/4\).
+Choose \(\lambda_j>0\) for \(0\le j<k\) and the successive \(\epsilon_{j+1}\) so that
+\[
+         NC_*^{k+1}\lambda_j<1/2,\qquad
+         |W_0|\epsilon_{j+1}<\lambda_j\epsilon_j/4 .
+\]
+Choose \(B>1\) so large that the probability of \(d(x,F(C,C'))>B\) for an independent pair
+is less than \(\min_{j<k}\lambda_j\epsilon_j/8\), uniformly in \(x\). Use the enlarged
+compact \(L^+=N_{B+k+3}(L)\). Call a pair at \(x\) acceptable if opposite, proper, at
+distance at most \(B\) from \(x\) and with projection missing \(L^+\). By~\eqref{eq:escape}
+the failure probability at far \(a\)-thick points is less than
+\(\min_{j<k}\lambda_j\epsilon_j/2\). Properness and opposition are conull throughout.
+
+For every integer \(b\ge0\) define \(S_j(x,b)\subset\mathcal G_{k-j}\) by descending
+induction in \(j\). Start with \(S_k(x,b)=\mathcal G_0\). For \(j<k\), retain the chambers
+\(C\in\mathcal G_{k-j}\) for which the \(\nu_x\)-probability over \(C'\) of a failure in the
+following two tests is at most \(C_*^b\lambda_j\).
+
+\begin{enumerate}
+\item The pair is acceptable at \(x\) with the distance allowance enlarged to \(B+b\). The
+avoided compact set remains \(L^+\).
+\item Every output chamber belongs to \(S_{j+1}(x,b)\).
+\end{enumerate}
+
+At sufficiently far \(a\)-thick points, \(\nu_x(S_j(x,0)^c)<\epsilon_j\). Indeed the joint
+failure probability is at most \(\lambda_j\epsilon_j/2+|W_0|\epsilon_{j+1}\)
+by~\eqref{eq:escape}, the marginal laws and induction. Apply Markov's inequality to the
+conditional probability. Moreover
+\begin{equation}\label{eq:transport}
+d(x,z)\le1\quad\Longrightarrow\quad
+                   S_j(x,b)\subset S_j(z,b+1).
+\end{equation}
+This follows by descending induction. A success for fixed \(C,C'\) at \(x,b\) is a success
+at \(z,b+1\) by the triangle inequality and the output inclusion already proved. The new
+failure probability increases by a factor of at most \(C_*\) by~\eqref{eq:comparison}. This
+proves~\eqref{eq:transport} without requiring independent choices on adjacent cells.
+
+Choose a single compact set past which the estimates hold and the probability that a sector
+from \(x\) hits \(L\) is \(<1/4\) for \(a\)-thick \(px\). Call a simplex exterior if
+\emph{all} its vertices are \(a\)-thick and outside that compact set. This condition is
+inherited by faces. At an exterior vertex choose \(C\in S_0(x,0)\) whose sector misses
+\(L\). Elsewhere choose any \(C\in\mathcal G_k\).
+
+At an exterior \((j+1)\)-simplex the facet chambers belong to \(S_j(x_{\rm facet},j)\),
+hence to \(S_j(x_{\rm simplex},j+1)\) by~\eqref{eq:transport}. The probability of a failure
+for any of these finitely many input chambers with one common new \(C'\) is at most \(N
+C_*^{j+1}\lambda_j<1/2\). Thus all output chambers may be chosen in \(S_{j+1}(x_{\rm
+simplex},j+1)\) with the apartment controls. At other simplices use the conull choices from
+\(\mathcal G\). Make each choice on one lift and transport by the deck action. The lifted
+simplices have trivial stabilizers. The lists and all conditions are equivariant.
+
+\subsection{Coning in the building}\label{sec:coning}
+
+Map every vertex to an interior point of its chamber. Suppose the map on the boundary of a
+\(j\)-simplex, \(1\le j\le k\), is given and lands in its facet lists. Its image is a finite
+union of pieces of spherical dimension at most \(j-1\). More precisely, within the input
+chambers it is covered by finitely many intersections with linear subspaces in the round
+sphere models of vector-space dimension at most \(j\). This is true at vertices. To extend,
+choose a point in the interior of the new chamber \(C'\) which is not antipodal to any
+boundary point in any of the finitely many paired apartments. This is possible since
+\(j-1<r-1\), and the antipodal images in question are contained in finitely many proper
+subspheres. Join the boundary values to that point by the unique arcs of length \(<\pi\),
+using the simplex as a cone on its boundary. The paired apartment for each input chamber
+contains the arcs. Where descriptions overlap they agree by uniqueness. Compactness of the
+finitely many closed pieces and continuity of these arcs away from antipodes give
+continuity.
+
+The arcs lie in the span of the previous linear subspace and the new point. Cutting by the
+finitely many output chambers, with changes of spherical coordinates by isometries, proves
+the induction statement for the next step. This gives the promised \(\xi\).
+
+Define \(h_t(x)\) to be the point distance \(t\) along the ray from \(x\) to \(\xi(x)\).
+This is an equivariant homotopy starting with inclusion on the lifted \(k\)-skeleton. Two
+support facts are essential.
+
+\begin{itemize}
+\item On each individual simplex, \(p h_t\) leaves every compact set uniformly as
+\(t\to\infty\). For each of its finitely many apartments choose a fixed base in the flat.
+The rays from that base stay in the flat and their time-\(t\) points leave every compact set
+in the quotient uniformly by properness. The rays from points of the simplex are at bounded
+distance by~\eqref{eq:rays}, so use a correspondingly enlarged compact set. For a vertex use
+properness of its sector.
+\item On every exterior simplex, \(p h_t\) misses \(L\) for \emph{all} \(t\ge0\). For
+positive dimension each selected flat comes within \(B+k\) of the chosen vertex and misses
+\(L^+\) in projection. The starting points of the simplex are within distance 1 of the
+vertex. Apply~\eqref{eq:rays} from a nearest point in the flat. At a vertex we used the
+sector test.
+\end{itemize}
+
+The first property supplies a terminal time separately on each simplex. The second makes the
+primitive constructed below vanish outside a finite subcomplex of the thick region.
+
+\subsection{Compactly supported cochains}\label{sec:supports}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}] Fix the target open set \(U=Y_{<e}\setminus D\)
+with \(D\) compact. Choose a locally finite triangulation of mesh \(<\min(1,e/4)\), using a
+smooth triangulation and local subdivision. Let \(A_0\) be the closed subcomplex of all
+closed simplices meeting \(Y\setminus U\), together with their faces. Outside a compact set
+its vertices have injectivity radius at least \(a=e/2\), since injectivity radius is half
+the infimum of deck displacements and is 1-Lipschitz. Only finitely many simplices meet any
+fixed compact neighborhood of \(D\). It follows that all but finitely many simplices of
+\(A_0^{(k)}\) are exterior for the choices above.
+
+Let \(\alpha\in H_c^j(Y;M)\), \(1\le j\le k\). Represent it by a singular relative cocycle
+\(z\) for \((Y,Y\setminus L)\) with \(L\) compact, and use exactly this \(L\) in the
+construction. On the universal cover evaluate the equivariant lift of \(z\) on the homotopy
+prisms of the oriented \((j-1)\)-simplices of \(\widetilde A_0\), with a minus sign. Use a
+fixed vertex order from the base for prisms. Subdivide time into integer intervals and sum
+the values. Each sum has only finitely many nonzero terms by uniform escape on that simplex.
+The resulting cochain \(b\) is equivariant and has finite support modulo \(\Gamma\) because
+\(z\) vanishes on all singular simplices outside \(L\), and exterior simplices avoid \(L\)
+throughout the homotopy. Explicitly, if \(P_m\) is the prism operator between \(h_m\) and
+\(h_{m+1}\), then
+\[
+    b(\tau)=-\sum_{m\ge0} z(P_m\tau),\qquad
+    \partial P_m+P_m\partial=(h_{m+1})_\#-(h_m)_\# .
+\]
+Here and below the same symbol denotes a cochain and its equivariant lift.
+
+On each \(j\)-simplex take a common integer terminal time past escape for it and all its
+faces. The prism identity and \(dz=0\) give
+\[
+                          db=z|_{\widetilde A_0}
+\]
+on the ordered simplicial chains, since the terminal simplex evaluates to zero. This use of
+the universal cover trivializes the local system for every prism and keeps the deck
+relations.
+
+On a locally finite complex take the direct limit over finite unions of open vertex stars
+with compact closure. Their complements are subcomplexes. Relative simplicial comparison on
+these pairs identifies finite-support simplicial cohomology with singular compactly
+supported cohomology, also with local coefficients. In this description finite sums define
+compactly supported simplicial cochains because the triangulation is locally finite. Hence
+\(\alpha\) restricts to zero on \(A_0\). For \(j=0\) connected noncompactness gives zero
+already on \(Y\).
+
+Exactness for compact supports on the closed subcomplex and its open complement now lifts
+\(\alpha\) from \(H_c^j(Y\setminus A_0;M)\). For example one may compute the sequence by the
+relative cellular complex on growing finite stars, or by extension by zero for an open
+subspace. Naturality of Poincar\'e duality for open inclusions gives surjectivity in degree
+\(d-j\) from \(Y\setminus A_0\), which lies inside \(U\). The orientation is invariant since
+\(G\) is connected. Degrees above \(d\) vanish by dimension.
+\end{proof}
+
+\section{Incidence of latticed unipotent groups}\label{sec:incidence}
+
+The purpose of the following construction is to avoid counting the length of a chain of
+unipotent subgroups as so many extra homological dimensions. Even the conjugation action of
+a lattice in a single maximal unipotent group has many long chains. In the calculation below
+a larger normal subgroup makes a whole relative term vanish.
+
+For a real algebraic group \(J\), \(s(J)\) is the dimension of its unipotent radical plus
+the symmetric dimension of a reductive Levi, including the split center. Components do not
+affect this number. If \(J\) is a closed algebraic subgroup of a reductive group \(L\), then
+\[
+                         s(J)\le s(L).
+\]
+In fact a maximal compact in \(J\) is contained in one in \(L\). The orbit through the
+corresponding point of the symmetric space is closed, by properness of the action, with
+dimension \(s(J)\). The same monotonicity holds for \(J\le L\) with \(L\) arbitrary
+algebraic, by using \(L/K_L\) for a maximal compact \(K_L\).
+
+Let \(L\) be reductive, \(D\) discrete in \(L\), \(D_1\triangleleft D\). Write \(\mathcal
+U(D_1)\) for the poset of nontrivial connected real unipotent algebraic groups \(U\) such
+that \(D_1\cap U\) is a uniform lattice in \(U\). Use real points throughout unless
+complexification or descent is specified. We write \(|\mathcal U|\) for its order complex.
+The groups in a chain are ordered by strict inclusion. For any poset \(Z\) with a
+\(D\)-action and any left module \(M\), write
+\[
+ H_i^D(Z;M)=H_i(ED\times_D |Z|;M).
+\]
+The coefficients here and in relative groups are pulled back from \(BD\). Use
+\(H_i^D(*,Z;M)\) for the mapping cone of the projection to \(BD\), with the convention that
+an empty \(Z\) gives \(H_i(D;M)\).
+
+\begin{lemma}[Relative estimate]\label{lem:rel}
+If \(D\) is torsion-free,
+\begin{equation}\label{eq:relative}
+\begin{aligned}
+ H_i^D(\mathcal U(D_1);M)&=0 &&(i>s(L)-1),\\
+ H_i^D(*,\mathcal U(D_1);M)&=0 &&(i>s(L)).
+ \end{aligned}
+\end{equation}
+There is also a more precise estimate. For \(U\in\mathcal U(D_1)\) let \(\Delta=N_D(U)\),
+let \(H\) be the algebraic identity component of its Zariski closure and \(R_H=R_u(H)\). Set
+\(\Delta_0=\Delta\cap H(\mathbb R)^0\). Write \(S\) for the derived group of a Levi subgroup
+of \(H\), and let
+\[
+ \pi:H(\mathbb R)^0\longrightarrow S_{\rm ad}(\mathbb R)^0,\qquad
+ D_0=\ker(\pi|_{\Delta_0}).
+\]
+Here \(\pi\) is the map to the adjoint semisimple quotient. Closures of algebraic groups and
+their subgroups are taken in the Zariski topology unless the ordinary topology is specified.
+Let \(J\) be the algebraic identity component of the closure of \(D_0\). In the first line
+of~\eqref{eq:relative} one may replace \(s(L)-1\) by the supremum of
+\begin{equation}\label{eq:vertex-bound}
+s(J)+s(S)
+\end{equation}
+over just those \(U\) for which the lattice span of \(D_1\cap\Delta\cap R_H\) equals \(U\).
+An empty supremum means the entire first group is zero.
+\end{lemma}
+
+\begin{proof}
+We induct on \(s(L)\). The compact case has empty poset.
+The argument will bound the contribution of each vertex separately,
+which will also give the more precise assertion.
+\par\smallskip\noindent\emph{Discreteness of the semisimple projection.} The projection of
+\(\Delta_0\) is discrete. In a faithful real representation filter by the fixed subspace of
+\(R_H\), repeating on successive quotients and splitting by a Levi. Normality makes the
+filtration invariant. The diagonal blocks come from the Levi and the unipotent radical acts
+trivially on them. The Lie algebra of the ordinary closure of the projected group is
+invariant by the Zariski dense projected subgroup, so is an ideal of the semisimple Lie
+algebra.
+
+On a small open neighborhood of the identity in the adjoint image use local lifts into
+\(S\). The diagonal blocks of a commutator of two such lifts are close to identity,
+uniformly in the central factors of the original elements, which cancel. For any finite list
+of such commutators a single block-scalar conjugation puts the entire list in a Zassenhaus
+neighborhood in the ambient general linear group. In upper triangular block order use
+consecutive scalars \(t^{a-1},t^{a-2},\ldots,1\) on \(a\) blocks and let \(t\) decrease to
+zero. The conjugated subgroup remains discrete.
+
+The strong Zassenhaus lemma \cite[Theorem~8.16]{Ra} puts the list in a connected nilpotent
+Lie group of class bounded by the ambient dimension. The same commutator identity holds for
+the group generated by the original list, so we may apply \(\pi\) to that identity. This
+gives a common iterated commutator identity on commutators of near-identity projected
+elements. It extends by continuity to a neighborhood in the ordinary closure. Substituting
+exponentials of small Lie algebra elements and taking the term linear in each variable gives
+nilpotence of the derived Lie algebra of that closure. A semisimple ideal with this property
+is zero, proving discreteness. This argument needs no arithmetic hypothesis.
+
+\par\smallskip\noindent\emph{Change of group.} We spell out how the finite-index argument of
+\secref{conventions} applies to relative terms. Suppose all the chain calculations for a
+torsion-free group \(E\) involve complexes of dimension at most \(l\) in the fiber over
+\(BE\), and \(E\) has finite homological dimension. A bound for all coefficients after
+restricting to a subgroup of finite index holds before restriction. Indeed coinduction from
+that subgroup agrees with induction, and Shapiro applies also to the complexes by the
+covering-space description. Embed a module into the coinduction of its restriction and
+dimension-shift the cokernel as in \secref{conventions}. The skeletal filtration gives a
+uniform finite bound \(\operatorname{hd}E+l+1\) even for a cone. We will use this argument
+for the preimages of virtually torsion-free subgroups of the projected linear group. The
+preimages themselves are torsion-free.
+
+\par\smallskip\noindent\emph{Filtration and contraction.} Filter the order complex by adding
+vertices in descending order of \(\dim U\). The relative contribution of the orbit of \(U\)
+is
+\begin{equation}\label{eq:link}
+H_i^\Delta(*,\mathcal U_{>U};M).
+\end{equation}
+Indeed the new part is a cone on the upper link, with all its translates. No simplex
+contains two vertices newly added at the same stage. Excision on cellular chains yields the
+direct sum of~\eqref{eq:link} over orbits. Only finitely many dimensions occur.
+
+For \(V>U\), replace \(V\) by \(N_V(U)\). This connected subgroup strictly contains \(U\),
+by the normalizer condition in a nilpotent Lie algebra. It is latticed since
+\(\operatorname{Lie} U\) is rational for the lattice of \(V\), and its Lie normalizer is
+defined by linear equations over the same rational structure. Here we use Malcev's rational
+subgroup theorem \cite{Ra}. The order-preserving replacement is \(\Delta\)-equivariant, lies
+below the identity and fixes its image. Such pointwise inequalities give homotopies on order
+complexes by triangulating a prism. We can thus restrict to \(V\)'s normalizing \(U\). They
+lie in \(H\), by density of their lattice and connectedness. Also \(U\le R_H\), since its
+lattice lies in \(\Delta\) and \(\Delta\) preserves \(U\).
+
+Let \(W\) be the lattice span of \(D_1\cap\Delta\cap R_H\). It is normal under \(\Delta\)
+and contains \(U\). If \(W>U\), each of the remaining \(V\)'s may be replaced by \(VW\).
+Indeed \(V\) normalizes \(W\) by density of its lattice, so the product is unipotent (a
+unipotent extension of a unipotent group). The lattice subgroups of the two factors generate
+a discrete Zariski dense subgroup of the product in \(D_1\), which is a lattice there. The
+inequalities \(V\le VW\ge W\) contract the upper link equivariantly. Its contribution is
+zero.
+
+\par\smallskip\noindent\emph{Identification of the upper link.} Suppose now \(W=U\). We may
+work over \(\Delta_0\) by the finite-index observation. Put
+\[
+   B=\pi\Delta_0,\qquad
+   B_1=\pi\big(D_1\cap\Delta_0\cap [H,H]R_H\big).
+\]
+The algebraic group \([H,H]R_H\) is the inverse image of the semisimple derived group in the
+Levi quotient.
+
+In particular every unipotent lies in it. The group \(B_1\) is normal in \(B\). The modified
+upper link is isomorphic, as a \(\Delta_0\)-poset, to \(\mathcal U(B_1)\) via \(V\mapsto\pi
+V\). We verify this assertion.
+
+\begin{itemize}
+\item The image of the lattice is discrete in the ambient adjoint group and uniform in \(\pi
+V\) by compactness of the quotient. The kernel on \(V\) is \(V\cap R_H\), since a torus has
+no nontrivial unipotents. The fiber over the identity coset of the projected lattice is
+compact and equals the quotient of this kernel by its lattice intersection. Thus
+\(U\subseteq V\cap R_H\subseteq W=U\). In particular the image \(\pi V\) is nontrivial.
+\item For a member \(V'\) of \(\mathcal U(B_1)\), take the connected unipotent preimage in
+\([H,H]R_H\) of \(V'\). In the semisimple quotient this means the unique connected unipotent
+lift through a finite central isogeny, and then the full inverse image through \(R_H\).
+Intersect this group with \(D_1\cap\Delta_0\) and take the lattice span. The projection of
+this intersection has finite index in \(B_1\cap V'\). Indeed the full preimage in
+\([H,H]R_H\) differs from its connected unipotent part by only finitely many components,
+coming from the finite isogeny. Its intersection with \(D_1\cap\Delta_0\) surjects onto
+\(B_1\cap V'\) by definition. The span projects onto \(V'\) and contains \(U\).
+\item The new span lies in \(H\), hence normalizes \(U\), and its intersection with \(D_1\)
+is a lattice by construction. Applying the first assertion to the new span shows that its
+dimension is \(\dim V'+\dim U\). Starting with a \(V\) the procedure contains \(V\), hence
+recovers it by dimension. Both operations preserve inclusions.
+\end{itemize}
+
+The restriction to \(B_1\) excludes semisimple twists of infinite order. An element
+projecting to a unipotent may differ from its unipotent part by a torus element. In the
+indicated derived preimage only a finite central ambiguity remains in the reductive
+quotient.
+
+\par\smallskip\noindent\emph{Dimension drop.} We have
+\begin{equation}\label{eq:dimension-drop}
+s(J)+s(S)\le s(H)\le s(L)-1.
+\end{equation}
+The first inequality follows from \(J\subset\ker\pi\) and the Levi decomposition. For the
+second, choose \(K_L\) containing a maximal compact subgroup of \(H(\R)^0\). The group
+\(\Delta\) normalizes \(U\) and preserves its lattice. Hence \(H\) normalizes \(U\) and has
+determinant one on \(\mathfrak u\) by algebraic closure and connectedness. Its orbit cannot
+be the whole symmetric space of \(L\). Indeed fix \(0\ne v\in\bigwedge^{\dim U}\mathfrak u\)
+and use a \(K_L\)-invariant exterior norm on the ambient exterior power. The function
+\(gK_L\mapsto\|(\bigwedge^{\dim U}\operatorname{Ad}(g^{-1}))v\|\) is positive and constant
+on the \(H\)-orbit of \(K_L\). It tends to zero along \(a_tK_L\) for a split one-parameter
+group with \(a_t^{-1}\) contracting \(U\), which exists by Borel--Tits \cite{BT} inside the
+reductive group. This also works in the presence of a central torus. A closed orbit of full
+dimension would be open and hence the entire connected symmetric space.
+
+\par\smallskip\noindent\emph{Induction on the quotient.} The group \(B\) may have torsion
+and need not be finitely generated. Exhaust \(B\) by finitely generated \(B^{(a)}\), and at
+stage \(a\) let \(\pi^{-1}(B^{(a)})\cap\Delta_0\) act on \(\mathcal U(B_1\cap B^{(a)})\).
+The complexes and the acting groups increase together and exhaust the bar complexes
+for~\eqref{eq:link}, by finite generation of unipotent lattices. Selberg's lemma \cite{Sel}
+supplies a torsion-free subgroup \(B'\) of finite index in each \(B^{(a)}\). Now \(B_1\cap
+B'\) is normal in \(B'\), and
+\[\mathcal U(B_1\cap B')=\mathcal U(B_1\cap B^{(a)})\]
+because passage to a finite-index subgroup preserves exactly the same uniform lattice spans.
+
+Over each such \(B'\) the kernel \(D_0\) acts trivially on the link and has homological
+dimension at most \(s(J)\), by its free proper action after finite index and the finite
+bound upstairs. For \(\Delta'=\pi^{-1}(B')\cap\Delta_0\), use the extension \(1\to
+D_0\to\Delta'\to B'\to1\). Its homology spectral sequence for the cone has terms
+\[
+       H_p^{B'}(*,\mathcal U(B_1\cap B^{(a)});H_q(D_0;M)).
+\]
+It follows, for instance, by taking the bundle over the Borel construction of the quotient
+group with fiber \(BD_0\), on both sides of the projection and then taking relative chains.
+The cone convention agrees with~\eqref{eq:link}. The induction hypothesis in the adjoint
+semisimple group gives \(p\le s(S)\) in nonzero terms. Thus~\eqref{eq:link} vanishes
+above~\eqref{eq:vertex-bound}, first for \(\Delta'\), next for the preimage of \(B^{(a)}\)
+by finite index, and finally for \(\Delta_0\) by exactness of filtered direct limits. The
+same argument gives the bound \(\operatorname{hd}_{\Z}D_0+s(S)\) if a better estimate for
+the kernel is available. The filtration and~\eqref{eq:dimension-drop} give the first
+assertion of~\eqref{eq:relative}. The exact sequence of the cone and the action of \(D\) on
+the symmetric space give the second. 
+\end{proof}
+
+\section{From short elements to unipotent groups}\label{sec:thin}
+
+\begin{proposition}\label{prop:mixed}
+Let \(r\ge2\) and let \(\Gamma<G\) be torsion-free and discrete.
+For sufficiently small \(e>0\) and all \(i>n\), the image of
+\(H_i(Y_{<e};M)\) in \(H_i(Y;M)\) is contained in the image of
+\begin{equation}\label{eq:unipotent-image}
+H_i^\Gamma(\mathcal U(\Gamma);M)\longrightarrow H_i(\Gamma;M).
+\end{equation}
+
+Consequently at infinite covolume the latter map is surjective in
+these degrees.
+\end{proposition}
+The assertion allows short elements with both semisimple and
+unipotent parts. We first construct the map on the thin part, then
+estimate the contribution of semisimple elements.
+
+\subsection{A nerve for the thin part}\label{sec:nerve}
+
+Use the adjoint representation. Take a relatively compact \(K\)-conjugation invariant open
+identity neighborhood \(\mathcal O\) so small that the principal logarithm exists, takes
+values in the Lie algebra, and the strong Zassenhaus lemma applies. Shrink a local
+exponential chart to achieve these conditions. For all sufficiently small \(e>0\) each frame
+\(g\) above \(Y_{<e}\) has
+\[
+                    g^{-1}\gamma g\in\mathcal O
+                         \quad\text{for some }\gamma\ne1.
+\]
+Indeed displacement at \(K\) tending to zero forces convergence to \(K\) in the sense of
+neighborhoods, by compactness of the isotropy and properness. For each \(k\in K\), two among
+sufficiently many powers are close enough that a positive power belongs to \(\mathcal O\),
+by compactness. The open sets for these powers cover \(K\), and their union contains a
+neighborhood. Take the corresponding power of the displacement witness, still nontrivial by
+torsion-freeness.
+
+On the lifted thin part use the cover by \(W_\gamma=\{gK:g^{-1}\gamma g\in\mathcal O\}\)
+intersected with that part, \(\gamma\ne1\). It is locally finite since frames over compact
+sets form compact sets and \(\Gamma\) is discrete. Normalized distances to relative
+complements, capped at one, give the equivariant nerve map.
+
+For each simplex of the nerve the corresponding elements, in a witnessing frame, belong to a
+connected nilpotent group. Its connected algebraic closure is nilpotent by the commutator
+identities. The torus of such a group is central and the unipotent radical is simultaneously
+triangularizable, by the structure theory of linear algebraic groups \cite{Bo}. In
+particular the semisimple parts commute with every member. Principal logarithms commute with
+change of frame by the matrix functional calculus. On each generalized eigenspace the
+logarithm is the sum of the logarithm of the scalar and the finite polynomial logarithm of
+the unipotent part. Consequently the semisimple logarithm parts lie in a real space of
+commuting semisimple matrices. For an element \(\gamma\) the spectrum and logarithm in the
+original frame are independent of the point witnessing membership in \(W_\gamma\). The
+labels and the target complex are specified in \secref{toral-flags}.
+
+Write \(\phi\) for the resulting equivariant map into the labelled complex \(\mathcal F\) of
+\secref{toral-flags}. After descending to the quotient, the inclusion factors as
+\[
+  Y_{<e}\longrightarrow\Gamma\backslash(X\times|\mathcal F|)
+              \longrightarrow Y,\qquad [x]\longmapsto[x,\phi(x)]
+                                      \longmapsto[x].
+\]
+With the pulled-back local system, filtration by simplex dimension has first page
+\begin{equation}\label{eq:simplex-filtration}
+E^1_{p,j}=\bigoplus_{[\sigma],\ \dim\sigma=p}
+                         H_j(\Gamma_\sigma;M).
+\end{equation}
+One can use a lifted locally finite triangulation of \(Y\) in the first factor. Relative
+chains for an orbit of \(p\)-simplices are precisely the shifted chains of
+\(\Gamma_\sigma\backslash X\) with restricted coefficients. The first differential is the
+signed sum of face maps, with transport of representatives. For the filtration below we
+group simplices by their flags of toral vertices. This groups the same cellular chains in a
+different order.
+
+\subsection{Centralizer dimensions}\label{sec:centralizers}
+
+\begin{lemma}\label{lem:toral} For a nonzero real space \(T\) of commuting semisimple Lie
+algebra elements put \(C=Z_G(T)^0\). Then
+\begin{equation}\label{eq:centralizer}
+s(C)\le n-\dim T+1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the algebraic torus generated by \(\exp T\). It has dimension at least \(\dim T\) and
+the same centralizer. Up to conjugacy its split part of dimension \(s\) is in a maximal
+split torus with Lie algebra \(\mathfrak a\) in the symmetric tangent space \(\mathfrak p\).
+Its compact part of dimension \(c\) lies in the base compact group, by conjugating in the
+split centralizer. Thus the centralizer is reductive and Cartan-stable, with tangent space
+the joint fixed part of \(\mathfrak p\) (the vectors there commuting with the torus).
+
+If \(s=0\), the compact torus acts infinitesimally faithfully on \(\mathfrak p\), which
+generates the simple Lie algebra. Choose \(c-1\) independent rotation weights. The circle in
+their common kernel fixes the corresponding \(c-1\) real planes as well as the joint fixed
+tangent space. Its fixed submanifold is proper and totally geodesic, hence has codimension
+at least \(r\) by the index bound of Berndt and Olmos \cite[Theorem~1.1]{BO}. This gives a
+loss of at least \(r+2(c-1)\). If the fixed tangent space of the circle is zero, the
+codimension estimate follows immediately from \(d\ge r\).
+
+If \(s>0\), a generic split element defines a proper parabolic by its nonnegative roots,
+with Levi the split centralizer. Let \(q\ge s\) be the number of omitted simple roots and
+\(m\) the dimension of its radical, meaning here the unipotent radical. The split part costs
+\(m\) tangent dimensions by the opposite-root decomposition. Let \(c_0\) be the dimension of
+the kernel of the compact part on the remaining tangent space. The additional loss is at
+least \(2(c-c_0)\). The connected kernel centralizes \(\mathfrak a\), acts in each of the
+positive root spaces in the radical and is infinitesimally faithful on their sum. Indeed an
+element of the Levi killing the radical kills its opposite by the Killing pairing. The Lie
+algebra generated by the two radicals is an ideal, since the Levi normalizes it, and is thus
+the whole simple Lie algebra. We will use this faithfulness of the Levi action several
+times.
+
+There are at least \(q+r-1\) distinct positive roots in this radical. In addition to the
+\(q\) simple roots, start at one omitted node and adjoin neighboring nodes until all have
+been used. Each successive sum is a root by the root string rule, as the inner product with
+the new node is negative. This works for a nonreduced system as well. Thus
+\[
+ c_0\le\sum_\beta\lfloor m_\beta/2\rfloor
+       \le \sum_\beta(m_\beta-1)\le m-q-r+1
+\]
+over the radical roots of multiplicities \(m_\beta\). Combining the two losses gives at
+least \(r+s+c-1\), proving~\eqref{eq:centralizer}. Finally the normalizer of \(T\) acts
+through a finite group on \(T\). It permutes a finite spanning set of weights in the
+complexified dual, using a faithful representation. The centralizer is algebraic and has
+finitely many components.
+\end{proof}
+
+\subsection{The filtration by toral flags}\label{sec:toral-flags}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mixed}] In the barycentric subdivision of the
+nerve in \secref{nerve} label a simplex with any nonzero semisimple logarithm parts by their
+span \(T\). If all elements are unipotent, use instead the real algebraic closure \(U\) of
+their group. It is connected unipotent, and is latticed by the nilpotent lattice theorem.
+The chosen labels are equivariant under conjugation.
+
+Define the abstract simplicial complex \(\mathcal F\) with simplices of the following form,
+with repeated labels suppressed.
+\begin{equation}\label{eq:flags}
+U_1<\cdots<U_j,\qquad T_1<\cdots<T_l,\qquad [\mathfrak u_j,T_l]=0
+                   \quad\text{if }jl>0 .
+\end{equation}
+Either list can be empty. The \(U\)'s belong to \(\mathcal U(\Gamma)\), the \(T\)'s are
+toral spaces as above. On an actual nested list of intersections the centralizing relation
+follows from centrality of the torus in the nilpotent algebraic group at the largest
+intersection. Thus we obtain an equivariant map on the lifted thin set and the factorization
+of \secref{nerve} with this new complex. It has bounded dimension. All labels are discrete,
+and continuity follows from local finiteness of the cover.
+
+Retain first the pure \(U\)-complex and then filter by the number \(l\ge1\) of toral
+vertices. For a fixed orbit of a toral flag with stabilizer \(E\), the relative contribution
+in degree \(i\) is
+\begin{equation}\label{eq:toral-cone}
+H^E_{i-l+1}(*,\mathcal U(E_1);M),
+              \qquad E_1=E\cap Z_G(T_l)^0 .
+\end{equation}
+Indeed the allowed \(U\)-prefixes form exactly \(\mathcal U(E_1)\). Any connected unipotent
+group centralizing \(T_l\) centralizes all its subspaces and lies in the identity component.
+The action fixes the individual members of the toral flag. The relative chains are the
+augmented chains of these prefixes tensored with the oriented toral simplex modulo its
+faces. For the empty prefix the degree is \(l-1\), giving the indicated cone shift. No
+orientation permutation occurs.
+
+The group \(E_1\) has finite index in \(E\), so~\eqref{eq:relative} and the finite-index
+observation give zero in~\eqref{eq:toral-cone} if \(i>s(Z_G(T_l)^0)+l-1\). This threshold is
+at most \(n\) by~\eqref{eq:centralizer} and \(l\le\dim T_l\). This
+proves~\eqref{eq:unipotent-image} by the relative exact sequence. In particular in the
+absence of nonidentity unipotents the bound at infinite covolume follows from
+Theorem~\ref{thm:C}, with no restriction on the coefficient module.
+\end{proof}
+
+\section{A radical in a lattice span}\label{sec:span}
+
+The normalizer theorem of Borel and Tits puts a unipotent group
+\emph{inside} a parabolic radical. We will also need an inclusion
+in the other direction, possibly for a different parabolic.
+
+\begin{proposition}\label{prop:span}
+Let \(G\) have real rank at least two and let \(\Gamma\) be torsion-free discrete of
+infinite covolume. If \(H_i(\Gamma;M)\ne0\) for some \(i>d-r\), then there is a connected
+unipotent subgroup \(U\) with \(\Gamma\cap U\) uniform and a proper real parabolic \(Q\)
+with
+\begin{equation}\label{eq:containment}
+R_u(Q)\ \subseteq\ U .
+\end{equation}
+Moreover \(U\) can be chosen from a nonzero contribution~\eqref{eq:link} in degree \(i\),
+with \(D=D_1=\Gamma\) and \(s(J)+s(S)\ge i\).
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:mixed} the source in~\eqref{eq:unipotent-image} is nonzero in
+degree \(i\). The finite filtration in the proof of Lemma~\ref{lem:rel} must have a nonzero
+relative group in that degree, since otherwise successive long exact sequences would give
+vanishing. Choose a nonzero summand~\eqref{eq:link} in degree \(i\). Use the notation of
+Lemma~\ref{lem:rel}. In particular
+\begin{equation}\label{eq:vertex}
+U=\operatorname{span}_{\rm lat}(\Delta\cap R_H),\qquad
+ s(J)+s(S)>n.
+\end{equation}
+Write \(R=R_u(J)\). The groups \(U\) and \(J\) are normal in \(H\) by Zariski density of
+\(\Delta_0\) and normality of \(D_0\) in \(\Delta_0\). Hence \(U\le R\le R_H\). The first
+inclusion uses \(U\le H\), its lattice in \(D_0\), and unipotence. By Levi theory in
+characteristic zero we may choose an algebraic Levi of \(H\) containing a Levi torus of
+\(J\). Indeed the reductive torus is contained in a Levi after conjugation by the unipotent
+radical. This torus lies in the center of the Levi of \(H\), since \(J\) maps trivially to
+\(S_{\rm ad}\). Write \(A_0\) for its split part. Thus
+\begin{equation}\label{eq:commutators}
+s(J)=\dim R+\dim A_0,\qquad
+             [H,J]\subseteq U .
+\end{equation}
+For the bracket assertion, commutators of \(\Delta_0\) with \(D_0\) lie in \(\Delta\cap
+R_H\) because the Levi image of \(D_0\) is central. Take Zariski closures. In particular the
+Levi acts trivially on \(\mathfrak r/\mathfrak u\).
+
+Apply the normalizer form of Borel--Tits \cite{BT} to \(R_H\ne1\). We obtain a proper
+parabolic \(P\) with \(H\le P,\ R_H\le N=R_u(P)\). Choose its Levi \(L\) containing the
+chosen Levi of \(H\). Put \(B=A_0 A_S\) where \(A_S\) is a maximal real split torus of
+\(S\), and complete it to a maximal split torus \(A\) of \(L\), also maximal in \(G\). Write
+\(n_L^+\) and \(n_S^+\) for the dimensions of maximal unipotents in \(L\) and \(S\). Then
+\begin{equation}\label{eq:deficit}
+n=\dim N+n_L^+,\qquad
+   \dim B>(\dim N-\dim R)+(n_L^+-n_S^+).
+\end{equation}
+The inequality follows from~\eqref{eq:vertex}--\eqref{eq:commutators} and \(s(S)=n_S^++\dim
+A_S\) by Iwasawa decomposition. The two split tori have finite intersection. Choose positive
+roots of \(L\) by a small regular perturbation of a point of \(\operatorname{Lie} B\)
+regular for all nonzero restricted \(B\)-weights of \(L\). The positive nilpotent subalgebra
+\(\mathfrak n_S^+\) defined by this point lies in \(\mathfrak n_L^+\), and both are
+\(B\)-stable.
+
+By~\eqref{eq:deficit} there is \(0\ne Z\in\operatorname{Lie} B\) annihilating all weights on
+\begin{equation}\label{eq:missing-weights}
+\mathfrak n/\mathfrak r
+                    \quad\text{and}\quad
+                     \mathfrak n_L^+/\mathfrak n_S^+ .
+\end{equation}
+Indeed the number of linear conditions is bounded by the sum of the two dimensions.
+By~\eqref{eq:commutators} all nonzero \(Z\)-weight spaces of \(\mathfrak n\) are in
+\(\mathfrak u\). The Lie subalgebra \(I\) they generate is an ideal in \(\mathfrak n\),
+since the zero-weight part normalizes the generators. It is nonzero. Otherwise \(Z\) would
+centralize \(\mathfrak n\), hence would vanish by the faithfulness argument in
+\secref{centralizers}.
+
+We enlarge \(I\) to a nonzero \(\mathfrak l\)-invariant ideal \(I'\) of \(\mathfrak n\)
+still inside \(\mathfrak u\). All the nonzero \(Z\)-weight spaces of \(\mathfrak l\) lie in
+\(\mathfrak s\). Indeed for each \(B\)-weight nonzero on \(Z\), the full weight space or its
+opposite is in the positive algebra by the choice of chamber. On the positive
+side~\eqref{eq:missing-weights} gives equality with the corresponding space of \(\mathfrak
+s\). The equality on the other side follows from equality of opposite multiplicities within
+each reductive algebra.
+
+The Lie subalgebra \(\mathfrak l_1\) generated by the nonzero \(Z\)-spaces of \(\mathfrak
+l\) is an ideal of \(\mathfrak l\), since the zero-weight part of \(\mathfrak l\) normalizes
+these generators. Take the sum of the translates of \(I\) by the connected subgroup with Lie
+algebra \(\mathfrak l_1\). Each translate is an ideal of \(\mathfrak n\) contained in
+\(\mathfrak u\), because \(\mathfrak l_1\subseteq\mathfrak s\) and the Levi of \(H\)
+normalizes \(U\). This sum \(I'\) is stable under \(\mathfrak l_1\) and under the
+centralizer of \(Z\) in \(\mathfrak l\), which normalizes both \(I\) and \(\mathfrak l_1\).
+These two Lie algebras span \(\mathfrak l\).
+
+It remains to see why \(I'\) contains a full radical. Use the parabolic grading in which
+omitted simple nodes have degree one. Complexify and use a Cartan containing \(A\) with a
+positive system adapted to \(P\). The positive nilpotent algebra is generated by its simple
+root vectors. In a bracket word of positive degree, the brackets with degree-zero positive
+generators may be pushed onto the degree-one letters by Jacobi. Thus \(\mathfrak n_{\mathbb
+C}\) is generated by the Levi modules of the omitted simple root vectors. Each such module
+is irreducible. Its generating vector is a weight vector killed by the negative simple Levi
+root vectors, and its weight space in the adjoint algebra is one-dimensional. Complete
+reducibility proves the assertion.
+
+If \(Z\) kills all these modules then it kills \(\mathfrak n\), already excluded. Hence
+\(I'_{\mathbb C}\) contains a whole such module. Since it is a parabolic ideal, it contains
+every positive root space whose root uses this omitted node, by the simple bracket words.
+Their sum is the radical of the corresponding maximal complex parabolic. Sum this ideal with
+its complex conjugate if necessary. The two parabolics contain \(P_{\mathbb C}\) and are
+standard for the chosen Borel. The sum of their radicals is the radical of their
+intersection, a proper conjugation-stable parabolic. Descent to the reals
+proves~\eqref{eq:containment}.
+\end{proof}
+
+\subsection{The normalizer inequality}\label{sec:normalizer}
+
+\begin{lemma}\label{lem:loss}
+For the stabilizer selected in~\eqref{eq:vertex}, write \(b=\dim B\). Then
+\begin{equation}\label{eq:normalizer}
+\delta=(\dim N-\dim U)+(n_L^+-n_S^+),\qquad i-n\le b-\delta,\qquad b\le r-1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:deficit} we counted \(\dim R\). To replace it by \(\dim U\) we need to control
+the projection of \(D_0\) to the torus of \(J\).
+
+The Levi torus of \(J\) acts on \(\mathfrak u\) with finite kernel. A positive-dimensional
+connected torus acting trivially would centralize \(R_u(Q)\) in~\eqref{eq:containment}, so
+would lie in \(Q\), the normalizer of that radical. Put it in a Levi of \(Q\) and use the
+faithfulness argument in Lemma~\ref{lem:toral}. This rules it out.
+
+In the quotient of \(D_0\) in the Levi, restrict to this torus after finite index. Its image
+is discrete. Indeed the eigenvalues on \(\mathfrak u\) of a group element are those of its
+torus projection. For instance filter \(\mathfrak u\) by its intersections with the lower
+central series of \(\mathfrak r_H\), on whose graded pieces \(R_H\) acts trivially. These
+eigenvalues are also those of integral lattice automorphisms on the rational lower central
+quotients of \(U\) taken together. On a compact subset of the torus there are only finitely
+many possible monic integral characteristic polynomials, by bounds on their coefficients.
+The finitely many eigenvalue lists and finite kernel then give only finitely many torus
+elements.
+
+The kernel of the torus projection is a lattice in \(U\), since \(\Delta\cap R_H\) has span
+\(U\) and all its elements lie in \(D_0\). A discrete subgroup of a real torus is virtually
+free abelian of rank at most the split dimension, by projecting off its compact part. Apply
+the extension spectral sequence over a free abelian subgroup of finite index in that image,
+followed by the finite-index argument of \secref{conventions}. This gives
+\[
+              \hd D_0\le\dim U+\dim A_0 .
+\]
+In the extension spectral sequence of Lemma~\ref{lem:rel} the fiber degree \(q\) is bounded
+by \(\hd D_0\). Nonvanishing of~\eqref{eq:link} therefore gives \(i\le\dim U+\dim
+A_0+s(S)=n+b-\delta\). For the upper bound on \(b\), if \(B=A\) the weight sum on the
+nonzero space \(\mathfrak u\subset\mathfrak n\) is positive on an interior chamber element.
+This contradicts preservation of lattice determinant by \(H\). This
+proves~\eqref{eq:normalizer}.
+\end{proof}
+
+\begin{example}[An irrational radical]\label{ex:irrational}
+In \(\mathfrak{sl}_4(\R)\) put
+\[
+ A=E_{12},\quad B=E_{23},\quad C=E_{13},\quad F=E_{14},
+ \qquad \mathfrak u=\langle A,B,C,F\rangle_{\R}.
+\]
+The only nonzero basic bracket up to sign is \([A,B]=C\).
+For \(s=\sqrt2\) set
+\[
+ x=\exp(A+B),\quad y=\exp(s(A-B)),\quad z=\exp(-2sC),\quad w=\exp F .
+\]
+The relation \([x,y]=z\) gives ordered words \(x^m y^n z^k w^h\),
+whose four entries in the indicated positions are
+\[
+       (m+sn,\ m-sn,\ (m^2-2n^2)/2-s(mn+2k),\ h).
+\]
+Projection to the first two coordinates gives a plane lattice, and the
+kernel is a lattice in the two-dimensional center. Reducing first in
+the plane and then in the center proves discreteness and uniformity
+in \(U=\exp\mathfrak u\). Yet the full first-row radical meets this
+lattice only in \(\langle z,w\rangle\), since \(m-sn=0\) forces
+\(m=n=0\).
+
+No other full parabolic radical lies in \(U\).
+For a line radical the image line would lie in the first two coordinates.
+A nonzero second coordinate would allow a nonzero \(24\)-entry.
+A hyperplane radical has total image of dimension three.
+A two-plane radical is abelian of dimension four, and finer flags have
+radical dimension at least five.
+
+Even a split diagonal element can preserve this lattice. Put
+\(q=3+2\sqrt2\). Conjugation by
+\(\operatorname{diag}(q^{1/4},q^{-3/4},q^{1/4},q^{1/4})\)
+scales \(A,B\) by \(q,q^{-1}\), respectively, and fixes \(C,F\).
+It sends \(x,y\) to \(x^3 y^2 z^{-3},x^4 y^3 z^{-6}\), respectively.
+The induced plane matrix has determinant one. For the group generated
+by this element and the lattice, \(b=1\) and
+\(\delta=6-4-0=2\). The strict inequality \(\delta<b\) in~\eqref{eq:normalizer} fails.
+\end{example}
+
+\section{Rationality inside the Lie algebra of the lattice}\label{sec:rationality}
+
+We retain the groups \(U,H,S,B\) supplied by \S\S\ref{sec:incidence}--\ref{sec:span}. We
+prove the following assertion.
+
+\begin{lemma}[Descent]\label{lem:descent} Under~\eqref{eq:containment},
+\eqref{eq:commutators} and~\eqref{eq:normalizer}, with \(\delta<b\) and the normalizer and
+lattice data above, \(\mathfrak u\) contains the nilradical of a proper real parabolic
+\emph{rational as a subspace of \(\mathfrak u\)} for \(\Lambda=\Gamma\cap U\).
+\end{lemma}
+
+For the descent proof in \S\S\ref{sec:rationality}--\ref{sec:remaining} we specify when we
+work over the reals. Otherwise the Lie algebras are complexified, with the same lower-case
+letters. The complexification of the real simple algebra is either simple or a sum of two
+isomorphic simple algebras exchanged by real conjugation. A radical in just one complex
+factor is allowed, taking the other whole factor in the parabolic.
+
+\subsection{Conjugating inside the lattice span}\label{sec:conjugation}
+
+Choose a Borel \(\mathfrak b\) such that \(\mathfrak u\subseteq\mathfrak b^\perp\), possible
+by triangularization of unipotent groups. If a parabolic \(\mathfrak p\) has \(\mathfrak
+p^\perp\subseteq\mathfrak u\), taking Killing orthogonals gives \(\mathfrak
+b\subseteq\mathfrak p\). Here \(\mathfrak p^\perp\) is its nilradical. Thus there are
+finitely many. The sum of any collection of their radicals is again a radical, by taking the
+union of the marked nodes (the omitted simple nodes). Let \(\mathfrak v_*\) be the sum of
+them all, nonzero by~\eqref{eq:containment}. Ordinary conjugation for the real form permutes
+the summands. Thus the sum is real, and its parabolic \(P_*\) is real by normalization. Each
+of the finitely many radicals is preserved by the connected algebraic group \(H\), since
+\(H\) preserves their set. For any one of them \(\mathfrak v\), with parabolic \(\mathfrak
+p=\mathfrak l\ltimes\mathfrak v\), we have
+\[
+     \mathfrak u=\mathfrak w\ltimes\mathfrak v,\qquad
+     \mathfrak w=\mathfrak u\cap\mathfrak l.
+\]
+Indeed \(\mathfrak u\subset\mathfrak p\) and contains the kernel of the Levi projection. If
+\(x=\ell+v\in\mathfrak u\) with \(v\in\mathfrak v\), then \(\ell=x-v\) also belongs to
+\(\mathfrak u\). A Levi of \(P_*\) may be chosen to contain the reductive Levi of \(H\), by
+conjugacy into a Levi. The analogous choice is available over the reals for every real
+parabolic under consideration.
+
+Write \(\sigma\) for an arbitrary automorphism of \(\mathbb C/\mathbb Q\), acting
+semilinearly in a rational basis of \(\mathfrak u\). Brackets are rational, so \(\sigma\)
+preserves ideals as a family, carries derivations to derivations by conjugation, and
+preserves dimension. Also
+\begin{equation}\label{eq:rational-action}
+\mathfrak h_{\rm act}=
+          \operatorname{ad}(\mathfrak h)|_{\mathfrak u}
+                 \quad\text{is defined over }\mathbb Q.
+\end{equation}
+Indeed the action of \(\Delta_0\) on the Malcev algebra is rational. The Zariski closure of
+rational matrices is defined over \(\mathbb Q\) by solving for the vanishing polynomials
+degree by degree. Algebraic group images are closed, and \(\Delta_0\) is Zariski dense in
+\(H\). Taking Lie algebras gives~\eqref{eq:rational-action}. In particular, a tensor
+description of the action on an invariant subspace transports to its conjugate for the
+\emph{same} acting Lie algebra. We make no claim that the ambient embedding of \(\mathfrak
+u\) is rational.
+
+It suffices to find a nonzero radical \(\mathfrak v\subset\mathfrak u\) for which every
+\(\sigma\mathfrak v\) is an ambient parabolic radical. Their sum is then a radical and is
+rational in \(\mathfrak u\), as is seen in reduced echelon coordinates using the fixed field
+\(\mathbb Q\). Ordinary real conjugation is one of these automorphisms in the chosen basis.
+The normalizer of the sum therefore gives a proper real parabolic. There is no requirement
+that the starting radical itself be real.
+
+\subsection{Weights of the normalizer}\label{sec:weights}
+
+Let \(n^+_S\) still denote the \emph{real} maximal unipotent dimension. We have
+\[
+   \delta=n-\dim\mathfrak u-n^+_S < b\le r-1 .
+\]
+Use~\eqref{eq:normalizer} and the weight count in~\eqref{eq:deficit}--\eqref{eq:missing-weights},
+now with \(\mathfrak u\) in place of \(\mathfrak r\), to choose \(0\ne
+Z\in\operatorname{Lie}B\) killing every missing weight. We record the choice-independent
+content of this assertion. For a semisimple operator \(Z\), let \(m_Z(E)\) be the dimension
+of its nonzero eigenspaces together on a space \(E\). Then
+\begin{equation}\label{eq:balance}
+\tfrac12 m_Z(\mathfrak g)
+           = m_Z(\mathfrak u)+\tfrac12 m_Z(\mathfrak s).
+\end{equation}
+Indeed the nonzero spaces in a reductive algebra come in opposite pairs, and taking
+positives as in \secref{span} counts half of them. The same equality holds after
+complexification.
+
+In particular take a \(B\)-stable maximal positive nilpotent algebra of the complex
+\(\mathfrak s\) and put
+\[
+   \mathfrak m=\mathfrak u+\mathfrak s^+_{\mathbb C},\qquad
+   \delta_{\rm abs}=N_{\mathfrak g}-\dim\mathfrak m ,
+\]
+where \(N_{\mathfrak g}\) counts the positive complex roots in all factors. This sum is a
+unipotent algebra, by the unipotent extension property, and is direct as vector spaces. In
+\emph{any} \(B\)-stable positive nilpotent algebra of \(\mathfrak g\) of dimension
+\(N_{\mathfrak g}\) containing it, every nonzero \(Z\)-weight space of that nilpotent
+algebra is in \(\mathfrak m\), by~\eqref{eq:balance}. Such choices can be made with any
+invariant partial flags in the matrix cases by simultaneous triangularization and
+diagonalizing the torus along the flags.
+
+\begin{lemma}\label{lem:alternative}
+Consider the maximal sum \(\mathfrak v_*\). Use a real Levi \(L_*\) containing the chosen
+Levi of \(H\) and put \(\mathfrak w_*=\mathfrak u\cap\mathfrak l_*\). If \(Z\) is not
+central in \(\mathfrak l_*\), a simple factor of its derived algebra is contained in
+\(\mathfrak s\) and the projection of \(\mathfrak w_*\) there is zero. 
+\end{lemma}
+\begin{proof}
+Subtract the two opposite copies of the weights of \(\mathfrak v_*\)
+from~\eqref{eq:balance}. Both \(B\) and \(S\) preserve \(\mathfrak w_*\), since they lie in
+\(L_*\) and preserve \(\mathfrak u\). In \(L_*\) apply Borel--Tits to \(W_*\) with Lie
+algebra \(\mathfrak w_*\) if it is nonzero. Choose the resulting parabolic with radical
+\(N'\supset W_*\) and Levi containing \(B,S\). If \(W_*=1\) take \(N'=1\).
+Equality~\eqref{eq:balance} in \(L_*\) says that every nonzero \(Z\)-space in \(\mathfrak
+n'\) is in \(\mathfrak w_*\), and every such space in the new Levi is in \(\mathfrak s\).
+Indeed, with \(\mathfrak l'\) the new Levi, the remaining equality reads
+\[
+ \big(m_Z(\mathfrak n')-m_Z(\mathfrak w_*)\big)
+ +\tfrac12\big(m_Z(\mathfrak l')-m_Z(\mathfrak s)\big)=0.
+\]
+Each difference is nonnegative by inclusion.
+
+If there were a nonzero \(Z\)-space in \(\mathfrak n'\), the ideal argument
+following~\eqref{eq:missing-weights} in this reductive group would put a nonzero parabolic
+radical of \(L_*\) in \(\mathfrak w_*\). Adding \(\mathfrak v_*\) contradicts maximality.
+Thus \(Z\) centralizes \(\mathfrak n'\). On every simple factor on which \(N'\) is
+nontrivial its component is zero by the faithfulness argument in Lemma~\ref{lem:toral}. In
+each other factor where it is noncentral, its nonzero spaces generate the factor and belong
+to \(\mathfrak s\). This also covers a real simple factor whose complexification has two
+factors.
+\end{proof}
+
+\section{Parabolic gradings and their conjugates}\label{sec:gradings}
+
+We first dispose of \(r=2\). By~\eqref{eq:normalizer}, \(\delta=0\). Both summands of
+\(\delta\) are nonnegative, so \(U=N\) is itself a full real parabolic radical. This proves
+Lemma~\ref{lem:descent} in that rank. In what follows \(r\ge3\), so the absolute type of
+each simple factor has rank at least three.
+
+In this section a mark is called \emph{contained} if the radical of the corresponding
+maximal parabolic lies in \(\mathfrak u\). We use a Borel as in \secref{conjugation}. A set
+of contained marks gives a contained radical by summation. The following argument deals with
+most nodes at once. The restriction of derivations is essential. Coincidence of nilpotence
+classes alone would say little about where a conjugate ideal lies in the ambient algebra.
+
+\subsection{The degree-zero extension}\label{sec:extension}
+
+In each complex simple factor take a nonempty set \(D\) of marked nodes giving a radical in
+\(\mathfrak u\). In the two-factor case take corresponding sets, identifying the two
+diagrams by real conjugation on parabolic types. This is possible by choosing conjugate
+parabolics, and the positive systems can be chosen adapted to them. One can first choose a
+Borel containing the given unipotent algebra in one factor and use its conjugate in the
+other. Use \(\mathfrak v\) for the sum of these radicals. Write \(E\) for the grading, one
+on the marked simple roots and zero elsewhere, acting by brackets. Its positive part is
+\(\mathfrak v\) and its kernel in \(\mathfrak u\) is \(\mathfrak w\). Each individual mark
+and each individual factor grading also preserves \(\mathfrak u\). Let
+\[
+     m=\theta(E),\qquad j_i=\langle\theta,\alpha_i^\vee\rangle ,
+\]
+where \(\theta\) is the highest root of a factor. Denote the eigenspaces of
+\(\operatorname{ad}E\) on the ambient algebra by \(\mathfrak g_a\). The filtration on
+\(\mathfrak u\) has terms \(\mathfrak u\cap\bigoplus_{a\ge p}\mathfrak g_a\).
+
+\begin{lemma}[Extension of the degree-zero part]\label{lem:grading} If \(m\ge j_i+1\) for
+every marked node then every derivation of \(\mathfrak u\) preserves \(\mathfrak v\) and the
+filtration by decreasing degree. If all inequalities are strict, its degree-zero part is the
+action of a unique element of the ambient Levi on \(\mathfrak u\).
+\end{lemma}
+\begin{proof}
+Decompose a derivation into homogeneous components, which are derivations. On a factor
+radical its projection to the same ambient simple factor is a 1-cocycle with values in the
+adjoint module. Kostant's nilradical cohomology theorem \cite{Ko} for the positive radical
+gives the highest Levi weights \(s_i(\theta+\rho)-\rho\), one for each marked node, where
+\(s_i\) denotes simple reflection and \(\rho\) is half the sum of the positive roots. Since
+the Levi roots have degree zero, the entire corresponding modules have degrees \(m-j_i-1\).
+This uses the positive nilradical convention, with degree zero cohomology consisting of
+highest vectors for the radical.
+
+Any cross projection between factors kills the commutator of the source and centralizes the
+other radical, by applying the derivation identity to the two commuting radicals.
+
+The centralizer of a radical in its simple factor is its center. Indeed it is in the
+normalizing parabolic, its Levi component acts trivially on degree one and hence on the
+whole radical, and this action is faithful by the opposite-radical argument. Its center is
+the top layer. One proof is to note that the center is graded and Levi-stable, and any
+nonzero homogeneous central piece contains a vector killed by all positive simple operators,
+necessarily a highest-root vector. The top layer is central. Thus cross terms have degree
+\(m-1\), since the abelianization of a factor radical is its degree-one layer.
+
+Components of degree below \(-1\) vanish on the degree-one generators and on \(\mathfrak
+w\). In degree \(-1\) the cocycle in each factor is inner by \cite{Ko}, represented by a
+\(y\) of degree \(-1\). Its values on degree one must lie in the projection of \(\mathfrak
+w\), a unipotent algebra of the Levi. These values pair to zero with \(E\) under the Killing
+form, by nilpotence and commutation with the grading. With the convention
+\(\operatorname{ad}y(x)=[y,x]\), invariance gives
+\[
+     0=\langle[y,x],E\rangle=\langle y,[x,E]\rangle
+                           =-\langle y,x\rangle\qquad(x\in\mathfrak g_1).
+\]
+Nondegeneracy of the pairing between degrees \(-1\) and \(1\) gives \(y=0\). This proves the
+first assertion. In the strict case \(m\ge2\), and degree zero on \(\mathfrak v\) is
+likewise inner with representative in the Levi. Let \(D_0\) be the degree-zero component and
+\(a\) its Levi representative on \(\mathfrak v\). For \(w\in\mathfrak w\), the difference
+\(D_0 w-[a,w]\) lies in the Levi and centralizes \(\mathfrak v\) by the derivation identity,
+so vanishes. In particular \(a\) normalizes \(\mathfrak w\), and its uniqueness follows from
+the same faithfulness. This proves the lemma.
+\end{proof}
+
+\subsection{Comparing the two gradings}\label{sec:comparison}
+
+Assume strictness for \(D\). Write \(E_i\) for the grading of an individual marked node in
+an individual factor. Fix \(\sigma\) as in \secref{rationality}. For each \(\sigma
+E_i\sigma^{-1}\) on \(\mathfrak u\), take its degree-zero part relative to \(E\) and extend
+as in Lemma~\ref{lem:grading}. Denote the resulting Levi element by \(F_i\). Sums behave in
+the same way. The commuting semisimple operators on the associated graded are still
+commuting and semisimple with exactly their original joint multiplicities on \(\mathfrak
+u\). This follows by splitting the invariant filtration into joint eigenspaces. Faithfulness
+on \(\mathfrak v\) implies that the \(F_i\) commute and are semisimple in the Levi, by
+Jordan decomposition.
+
+Place these elements in a Levi Cartan. Each is integral on roots in \(\mathfrak v\) with
+nonnegative values there. All other root values are integral as well, since the Levi acts
+faithfully on \(\mathfrak v\), and its root vectors change one occurring weight into
+another. Each \(F_i\) may separately be made dominant by the Levi Weyl group, as may any
+nonnegative integral sum. Indeed a Levi Weyl element permutes the roots of the radical. Once
+the Levi labels are dominant, nonnegativity on the radical gives dominance on all the other
+nodes. Whenever changing Levi coordinates we move \(\mathfrak u\) and the conjugate ideal
+with them. The original marked radicals and their gradings are preserved. We do not need
+simultaneous dominance. For any such grading the maximum on \(\mathfrak v\) in each factor
+is its dominant highest-root value. It bounds all its positive degrees on the Levi as well.
+
+We explain the factor issue when there are two copies. Group the \(F_i\) according to their
+\emph{source} factor and call the two sums \(F^{(1)},F^{(2)}\). On \(\mathfrak u\) no joint
+weight is positive for both and each sum is nonzero. On any ambient simple factor where a
+sum is nonzero it is nonzero on the radical by faithfulness. On the center of the factor
+radical the total \(F=F^{(1)}+F^{(2)}\) need not a priori be scalar. The following argument
+separates the two sums without assuming this.
+
+On the roots \(\beta\) of \(\mathfrak v\) in that ambient factor we have
+\begin{equation}\label{eq:separation}
+\beta(F^{(1)})\ge0,\quad\beta(F^{(2)})\ge0,\quad
+             \beta(F^{(1)})\beta(F^{(2)})=0.
+\end{equation}
+For the markings to which we apply this test, these conditions force one of the two
+restrictions to the ambient factor to vanish. Here are the verifications.
+
+\begin{itemize}
+\item For \(B_l,C_l,D_l\) we use this test only when the radical includes the mark for an
+isotropic \(p\)-plane, \(p\ge2\), with \(p<l\) in type \(C\) and \(p\le l-2\) in type \(D\),
+or the two spin marks together in \(D_4\) with \(p=3\). The roots include \(e_i+e_j\) for
+\(1\le i<j\le p\) and \(e_i\pm e_j\) for \(i\le p<j\). For either functional the first \(p\)
+coordinates are nonnegative and dominate the absolute values of the others. If \(p=l\) in
+type \(B\) use the short roots \(e_i\). A nonzero functional is positive at some coordinate
+among the first \(p\). Two nonzero functionals would be positive on a common pair sum,
+including if their positive coordinate is the same.
+\item For the exceptional diagrams and the sets in \secref{roots}, the quadratic forms
+vanishing on all the indicated radical roots form a space of dimension at most one. When it
+is a line its generator has rank at least four, as checked in \secref{roots}. A product of
+two linear forms has rank at most two. Thus~\eqref{eq:separation} forces the product to
+vanish identically.
+\end{itemize}
+
+The two nonzero sums must therefore occur on separate factors. Each constituent of a sum is
+nonnegative on radical roots, so all its constituents vanish on the other factor as well.
+
+\paragraph{Layer dimensions.} For a single mark \(i\) let \(h=\theta(E_i)\), and take
+\(F_i\) in its matched factor, made dominant. Its height is \(h\) since the maximum on
+\(\mathfrak u\) is unchanged, the highest root is in \(\mathfrak v\), and the action on
+\(\mathfrak w\) is the Levi action. For a dominant integral label \(f\) on simple roots
+write
+\[
+ c_j(f)=\#\{\beta>0:\beta(f)=j\},\qquad
+ c_j(f;D)=\#\{\beta>0:\beta(f)=j,\ \beta(E)>0\}.
+\]
+For \(j=1,\ldots,h\) we necessarily have
+\begin{equation}\label{eq:layers}
+c_j(F_i;D)\le c_j(E_i)\le c_j(F_i).
+\end{equation}
+All the roots counted on the left are present, and on the right we count every ambient space
+with that eigenvalue.
+
+\paragraph{Recovering the actual ideal.}
+We use this test on the sum \(V_i\) of the radicals for corresponding individual marks in
+the factors. We require \(h\ge j_i+1\), so \(V_i\) and \(\sigma V_i\) are invariant under
+all derivations by the first part of Lemma~\ref{lem:grading}. In particular \(\sigma V_i\)
+is graded by \(E\). It is precisely the positive part on \(\mathfrak u\) of the sum of the
+conjugate individual gradings. Taking the associated graded for \(E\) gives the positive
+part of the sum of the corresponding \(F_i\) on \(\mathfrak u\). Since \(\sigma V_i\) is
+already graded, this is equality of subspaces in the grading splitting. Thus if the right
+inequalities in~\eqref{eq:layers} are equalities in all positive degrees, \(\sigma V_i\) is
+the full positive radical of an ambient grading. In detail, if \(T\) is the sum of the
+conjugated gradings, the projector onto its positive eigenspaces is
+\[
+                    1-\prod_{a=1}^{h}(1-T/a).
+\]
+It preserves the filtration, as does the complementary projector. Thus formation of its
+image commutes with passage to the associated graded. Invariance under \(E\) puts that
+graded image back in the original splitting. In the two-factor case equality on the right
+of~\eqref{eq:layers} for the two corresponding labels exhausts the positive spaces
+separately, since each operator is supported on its matched factor.
+
+\subsection{The root comparisons}\label{sec:roots}
+
+In every non-A diagram in this section first use a single contained node with
+\(\theta_i>j_i+1\) if one exists, with \(\theta_i\) the coefficient of that node in
+\(\theta\). When working with two factors always take the matching node as well.
+
+\paragraph{Classical nodes of height two.} In \(C_l\) use \(2\le p<l\), in \(B_l\) use
+\(3\le p\le l\), and in \(D_l\) use \(3\le p\le l-2\). The following comparison also applies
+to \(p=2\) in types \(B\) and \(D\) when another marked node is used to obtain strictness
+for \(D\). The original label has coordinates \((1^p,0^{l-p})\) in the \(e_i\) model. Use
+simple roots \(e_i-e_{i+1}\) along the chain, ending in \(e_l\) for \(B_l\), \(2e_l\) for
+\(C_l\), and the two branches \(e_{l-1}\pm e_l\) for \(D_l\). For these choices the highest
+roots in types \(B,D\) are \(e_1+e_2\), with only \(j_2=1\) nonzero. In type \(C\) the
+highest root is \(2e_1\), with only \(j_1=2\) nonzero. Thus the stated ranges give
+strictness for the singleton marks, apart from the indicated \(p=2\) case in types \(B,D\).
+The layer of degree two has size \(\binom{p+1}2\) in type \(C\) and \(\binom p2\) in types
+\(B\) and \(D\).
+
+A dominant label of height two in type \(C\) has first coordinate 1 and the differences are
+integral, so it is \((1^q,0^{l-q})\). In type \(B\) the sum of the first two coordinates is
+2, giving that same pattern or \(2e_1\), the latter impossible since there is no degree one.
+In type \(D\) the first two also sum to 2, coordinates are all integral or all half-integral
+and only the last sign is free. Besides the preceding possibilities we get
+\((3/2,1/2,\ldots,1/2,\pm1/2)\). We can change the final sign for this comparison because
+the mark \(p\) is at most \(l-2\), and we may weaken the left side of~\eqref{eq:layers} to
+use just that mark.
+
+In the integral pattern, \(q<p\) fails the right comparison at degree two. For \(q>p\)
+already the old degree-two roots together with \(e_i+e_j\) for \(i\le p<j\le q\) exceed the
+left allowance. Equality \(q=p\) gives the full radical.
+
+In the half-integral pattern all \(l-1\) roots of degree two use coordinate 1 and already
+occur in the old radical. Thus \(l-1=\binom p2\), so \(p\ge4\). Take the positive final
+sign, interchanging the two spin coordinates in the diagram if necessary. The root vector
+for \(e_2+e_{p+1}\) belongs to the conjugate ideal by the graded identification
+after~\eqref{eq:layers}. Its bracket with the whole positive part of this half-integral
+grading has rank at most two. The degree-one roots are \(e_1-e_j\) and \(e_i+e_j\) with
+\(2\le i<j\), and only the two differences with \(j=2,p+1\) contribute.
+
+In the original orthogonal radical every noncentral vector has bracket rank at least
+\(p-1\). Indeed its degree-one part belongs to \(A\otimes W\), \(\dim A=p\), with bracket
+\((a\otimes x,b\otimes y)\mapsto (x,y)a\wedge b\) into \(\bigwedge^2 A\), by the orthogonal
+block matrices. Contract a nonzero tensor against a suitable \(y\), then vary \(b\). The
+chosen vector has nonzero bracket with the root vector for \(e_1-e_{p+1}\), also in both
+positive parts. The rank contradiction excludes this possibility.
+
+\paragraph{Exceptional types.} Use \(F_4\) with the first two roots long. For \(E_l\) take
+the path \(1,\ldots,l-1\) and attach \(l\) to 3. Table~\ref{tab:exceptional} specifies the
+test. In the single-node column take each listed node separately. In the additional sets
+column any displayed set works, testing each constituent by~\eqref{eq:layers}.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lclcrrr@{}}
+\toprule
+Type & Singletons & Additional \(D\) & Ranks & Tested & Kept & Strict\\
+\midrule
+\(F_4\)& \(2,3,4\) & --- & \(10\) & 7 & 3 & 0\\
+\(E_6\)& \(2,3,4\) & \(15,16,56,156\) & \(20,21\) & 53 & 20 & 0\\
+\(E_7\)& \(2,3,4,5,7\) & \(16\) & \(27,28\) & 38 & 7 & 0\\
+\(E_8\)& \(1,\ldots,6,8\) & --- & \(36\) & 33 & 7 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Exceptional root comparisons. A string such as \(156\) denotes
+\(\{1,5,6\}\). Ranks refer to the quadratic evaluation matrices.
+The last three columns count triples \((D,i,f)\) tested, those satisfying
+\eqref{eq:layers}, and those satisfying~\eqref{eq:layers} with any strict right inequality.}
+\label{tab:exceptional}
+\end{table}
+The following calculation gives Table~\ref{tab:exceptional}. Use Cartan rows
+\(a_{ij}=\langle\alpha_j,\alpha_i^\vee\rangle\). Start with the simple basis vectors. Close
+under \(x\mapsto x-(a_i\cdot x)e_i\) and retain the nonnegative roots. There are
+respectively \(24,36,63,120\) of them. The coordinatewise maximum is the highest root.
+
+For each listed set take the rows \((x_jx_k)_{j\le k}\) for roots with \(\sum_{i\in
+D}x_i>0\). Eliminate over the rationals. The only one-dimensional kernels are in \(E_6\) for
+\(\{2\},\{3\},\{4\},\{1,5\}\), and in \(E_7\) for \(\{5\}\). Set the free coordinate to one
+and back-substitute. In the Hessian put twice each square coefficient on the diagonal and
+each mixed coefficient in both corresponding off-diagonal positions. The ranks modulo 101
+are respectively \(6,4,6,6,7\), giving the needed lower bounds in characteristic zero. All
+other kernels are zero.
+
+For each marked \(i\), loop over \(0\le f_j\le\lfloor\theta_i/\theta_j\rfloor\), retaining
+\(\theta\cdot f=\theta_i\). Count roots by \(x\cdot f\) for~\eqref{eq:layers}. In no
+retained comparison is any right inequality strict. The function
+\texttt{exceptional\_profiles} in the accompanying script performs these operations. It also
+checks that the singleton list consists of exactly the strict marks, and that every subset
+of at least two remaining marks occurs in the additional column and satisfies the strict
+hypothesis of Lemma~\ref{lem:grading}. This proves descent in these cases by
+\secref{conjugation}.
+
+The table is the finite computation used in the proof. The other routines in
+\texttt{verify.py} check sample classical root systems and bracket identities, polynomial
+inequalities and the quaternion calculations of \secref{counterexample}. The general
+arguments for these cases are given in the text. The program does not check the geometric or
+homological arguments, or the descent lemma as a whole.
+
+Type \(G_2\) needs no table, since its real rank is at most two.
+
+\subsection{Abelian symplectic and spin radicals}\label{sec:spin}
+
+These arguments are over the complex numbers, including the sum of corresponding radicals in
+the two-factor case. In symplectic type the last mark gives \(V=\operatorname{Sym}^2 A\) in
+each factor, with Levi \(\mathfrak{gl}(A)\). A conjugate \(I\) of the sum is an abelian
+ideal of the same dimension. For \(x\in I\), \((\operatorname{ad}x)^2\) vanishes on each
+\(V\) because \([x,V]\subset I\). The Levi projection \(X\) is nilpotent and acts there by
+the tensor action. A nonzero \(X\) has a vector \(a\) with \(X^2a=0\), \(Xa\ne0\), and the
+square on \(a^2\) is \(2(Xa)^2\ne0\). Thus the projection is zero in every factor and
+equality of dimensions gives the original radical.
+
+For a spin mark in type \(D_l,\ l\ge5\), use \(V=\bigwedge^2 A\), \(\dim A=l\). The same
+square test shows every projected \(X\) has rank at most one. A Jordan chain \(a\mapsto
+b\mapsto c\mapsto0\) gives a nonzero square on \(a\wedge b\), and two chains of length two
+also give a nonzero square. A linear space \(J\) of such rank-at-most-one maps has common
+image line or common covector up to scalars. Indeed two independent left factors require
+proportional right factors by addition, after which every other right factor is forced. All
+these maps are nilpotent.
+
+Let \(j=\dim J>0\). The intersection of \(I\) with the sum of the \(V\)'s lies in the sum of
+the joint kernels of the projected actions. For a common image line the kernel in \(V\) has
+dimension
+\(l-1+\binom{l-1-j}{2}\), by splitting off that line and contracting the remaining bivectors
+with the \(j\) covectors. Its codimension exceeds \(j\) by \(j(2l-5-j)/2>0\) for \(l\ge5\)
+and \(j\le l-1\). For a common covector \(f\) and \(j\ge2\), the kernel is \(\bigwedge^2\ker
+f\), of codimension \(l-1\ge j\). The one-dimensional case was covered by the common image
+line. Summing the bounds, equality of dimensions forces equality in every factor,
+independence of the projections, and the entire joint kernel in \(I\).
+
+We justify that there is no graph ambiguity in this equality case. The original sum of spin
+radicals is invariant under all derivations by the first part of Lemma~\ref{lem:grading}
+(\(m=1,\ j_i=0\)), as is its conjugate. The original grading then splits \(I\) into its Levi
+projection and its intersection with the original sum. In every changed factor it is
+\[
+ \bigwedge^2\ker f\ +\ \{a\otimes f:a\in\ker f\}.
+\]
+This is the radical for the other spin node, as seen by exchanging the last isotropic
+coordinate with its dual in the orthogonal split model.
+
+\paragraph{Triality.} For \(D_4\) the three end nodes are permuted by diagram automorphisms.
+If an end node is accompanied by another end node, use the two end marks corresponding to
+the two spin nodes after relabelling. Their sum marks the isotropic 3-plane. Its radical
+contains the roots \(e_i+e_j\) and \(e_i-e_4\) for \(i\le3\) where applicable.
+In~\eqref{eq:separation} the first three coordinates dominate the absolute fourth, so the
+same pair-sum argument applies. The total depth is two with strictness for the sum. Test an
+individual end node. All height-one labels are individual end nodes of radical dimension
+six, so all right comparisons are equalities. If the contact node is present with just one
+end node, relabel the latter as node 1 and use the height-two comparison at node 2. The same
+choice works for types \(B\) and \(D\) with marks 1 and 2. The low-rank identifications
+\(D_3=A_3,\ B_2=C_2\) are understood.
+
+\section{Two rectangular ideals in type A}\label{sec:rectangles}
+
+Suppose an interior cut in \(\mathfrak{sl}_m\) occurs among the radicals in \(\mathfrak u\).
+With two simple factors choose the same cut in corresponding coordinates, using real
+conjugation to label the second diagram. We can dualize to put the larger block first. Write
+\(m=k+t,\ k\ge t\ge2\). Throughout this section letters for vector spaces denote complex
+spaces. We write
+\[
+ V=\bigoplus_i V_i,\qquad V_i=\operatorname{Hom}(T_i,A_i),
+              \quad \dim T_i=t,\quad \dim A_i=k .
+\]
+The index runs over the one or two factors. The parabolic preserves \(A_i\), and \(T_i\)
+denotes the quotient. Split it using a Levi containing the reductive group acting
+in~\eqref{eq:normalizer}, after complexification. Here and below the connected group \(H\)
+preserves each cut. This follows from the finiteness argument of \secref{conjugation}. We
+have \(V\subseteq\mathfrak u\).
+
+We will show that a conjugate \(I=\sigma V\) which is not a parabolic radical forces
+\begin{equation}\label{eq:rectangle-bound}
+\delta_{\rm abs}\ge m-2.
+\end{equation}
+Unitary real forms will use a second cut supplied by the Hermitian structure. The proof
+compares the two descriptions of the bracket between the ideals \(V\) and \(I\). The matrix
+algebras acting on opposite inputs then act on the output by commuting operators. This
+divisibility constraint is useful even when the two simple factors are coupled in
+\(\mathfrak u\).
+
+\subsection{Intersections of abelian ideals}\label{sec:intersection}
+
+The first part of Lemma~\ref{lem:grading} applies to \(V\), since its marks are interior,
+\(m_{\rm grading}=1\), \(j_i=0\). Thus \(V,I\) are invariant under every derivation of
+\(\mathfrak u\). In particular \(I\) is split by the original grading, so
+\[
+ D=I\cap V,\qquad I=D\oplus J
+\]
+where \(J\) is a subspace of the block diagonal Levi. Both ideals are self-centralizing in
+\(\mathfrak u\), by the faithful action of the trace-constrained Levi on the rectangle and
+transport by \(\sigma\).
+
+In the second description \(I=\bigoplus_j \operatorname{Hom}(T'_j,A'_j)\), obtained by
+transporting the first via \(\sigma\), all dimensions are the same. The action of
+\(\mathfrak h_{\rm act}\) preserves each summand and has the usual left and right matrix
+form in both descriptions, by~\eqref{eq:rational-action}. We use primes for this second
+description, with the roles of \(I,V\) exchanged. Explicitly, apply the original block model
+to the pair \(V,\sigma^{-1}V\) and transport that entire description by \(\sigma\). The new
+spaces can be read as coefficient spaces in transported bases. This gives a second block
+model of the same abstract \(\mathfrak u\) without identifying the two ambient algebras. In
+particular the bracket in the second model is still matrix multiplication for the
+diagonal-block action on its rectangle. Write \(I_j=\operatorname{Hom}(T'_j,A'_j)\).
+
+In a factor, write \((a,b_0)\) for the projection of an element of \(J\) to the diagonal
+blocks. Both matrices are nilpotent. The square of \(X\mapsto aX-Xb_0\) on the rectangle is
+zero, since \(I\) is an abelian ideal. If both matrices were nonzero, taking a two-step
+Jordan string in the first space and in the dual of the second would give a nonzero mixed
+term on the tensor product of the two starting vectors. Thus one block vanishes. A vector
+space cannot be the union of two proper subspaces, so throughout a given factor the action
+is confined to one side.
+
+Call a factor active if its projection of \(J\) is nonzero. Temporarily, in any active
+factor, put the acting side first, dualizing that factor and interchanging the dimensions if
+necessary. Its first space will be denoted by \(A_i\), the other by \(T_i\) in this
+temporary convention.
+
+Let \(K_i\subseteq A_i\) be the joint kernel of the projected maps, and \(P_i\) the span of
+their images. The product of any two projected maps is zero because \([I,[I,V]]=0\). Hence
+\(P_i\subseteq K_i\). Set
+\[
+  Q_i=A_i/K_i,\quad q_i=\dim Q_i,\quad p_i=\dim P_i,\quad
+  a_i=\dim(K_i/P_i).
+\]
+In inactive factors take \(K_i=A_i,\ P_i=0\). Self-centralization gives \(D=C_V(I)\).
+Evaluation of the bracket therefore gives
+\begin{equation}\label{eq:joint-kernel}
+D=\bigoplus_i K_i\otimes T_i^*,\quad
+ R=[I,V]=\bigoplus_i P_i\otimes T_i^*,\quad
+ J\subseteq\bigoplus_i\operatorname{Hom}(Q_i,P_i).
+\end{equation}
+These assertions hold even for linked projections, since one may use inputs from a single
+\(V_i\) when computing the bracket. The same statements hold in the primed description,
+using \(I/D\) in place of \(V/D\). The flags \(P_i\subseteq K_i\subseteq A_i\) are invariant
+under the diagonal-block action of \(\mathfrak h\). For instance \(D,R\) are invariant and
+their displayed tensor forms recover these spaces. The same is true of the primed flags.
+
+\paragraph{The two matrix actions.} Consider the bilinear map
+\[
+           (I/D)\times(V/D)\longrightarrow R.
+\]
+Its values span \(R\) and it has zero kernel in each input. The product of full endomorphism
+algebras of \(T_i^*\) for active \(i\) acts on the second input and on \(R\), compatibly
+with the bracket. The primed product acts in the same way on the first input and on \(R\).
+Write \(b\) for the bracket map in this paragraph. For an operator \(a\) in the unprimed
+product and \(c\) in the primed product,
+\[
+           ac\,b(x,y)=b(cx,ay)=ca\,b(x,y).
+\]
+Since the bracket values span \(R\), the two actions on \(R\) commute.
+
+Consequently \(P_i\) is a module for the primed product. This follows also by taking the
+commutant of the unprimed matrix units on \(R\). Every simple module for the primed product
+has dimension at least \(t\), by the matrix units. Thus \(p_i\ge t\) in an active factor.
+Since \(p_i<\dim A_i\), the acting side must always be the larger side, in both
+descriptions. Equal sides preclude any active factor. We now return to the original
+dimensions. Inactive factors have \(q_i=0\).
+
+In particular
+\begin{equation}\label{eq:multiplicities}
+P_i=\bigoplus_j T_j'^*\otimes H_{ij},\quad
+ p_i=t h_i,\qquad h_i=\sum_j\dim H_{ij},\qquad
+ \dim J=t\sum_i q_i.
+\end{equation}
+The dimension equality follows from \(\dim J=\dim(I/D)=\dim(V/D)\) and \(V/D=\bigoplus_i
+Q_i\otimes T_i^*\). The nonzero pairs \((i,j)\) correspond to nonzero intersections of the
+images of the two central idempotents on \(R\). Interchanging descriptions gives the same
+multiplicities, since the joint block there has dimension \(t^2\dim H_{ij}\).
+
+\subsection{Counting missing directions}\label{sec:dimensions}
+
+Use the algebra \(\mathfrak m\) from \secref{weights}. Choose splittings of the flags
+of~\eqref{eq:joint-kernel} stable under the reductive Levi of \(H\), and triangular bases in
+the four successive blocks
+\[
+                  P_i,\quad K_i/P_i,\quad Q_i,\quad T_i.
+\]
+The bases can be \(B\)-weight bases. Indeed \(\mathfrak m\subseteq\mathfrak h\), since
+\(U\le H\). In particular the algebra \(\mathfrak m\) preserves these flags and is
+normalized by \(B\), so one may triangularize their solvable extension and split the
+resulting flag under the torus. Inactive factors omit zero blocks. Write \(\binom
+x2=x(x-1)/2\). The codimension of \(\mathfrak m\) in the sum of the full triangular algebras
+is \(\delta_{\rm abs}\). It is the sum of the codimension of the projection to the diagonal
+blocks and the codimension of the kernel in the strictly off-diagonal blocks. Explicitly,
+write \(\mathcal D\) for the strictly triangular spaces within blocks, \(\mathcal O\) for
+all blocks strictly above the block diagonal and \(\rho\) for projection to \(\mathcal D\).
+Then
+\[
+  \delta_{\rm abs}=
+     \operatorname{codim}_{\mathcal D}\rho(\mathfrak m)
+      +\operatorname{codim}_{\mathcal O}(\mathfrak m\cap\mathcal O).
+\]
+For any test subspace \(L\subseteq\mathcal O\) the second term is at least
+\(\dim L-\dim(L\cap\mathfrak m)\). This counts dimensions even when different block entries are linked.
+
+\paragraph{Maps into the joint kernel.} Any element of \(\mathfrak m\) zero on all four
+associated blocks in every factor lies in \(\mathfrak u\). Indeed the image of \(\mathfrak
+s\) on all the blocks is faithful at Lie algebra level since the kernel is strictly
+triangular. Its intersection with the image of \(\mathfrak u\) is a nilpotent ideal of a
+semisimple algebra and is zero. In particular the intersection of \(\mathfrak m\) with the
+pure maps \(\bigoplus_i\operatorname{Hom}(Q_i,K_i)\) is exactly \(J\). Such pure maps
+commute with \(D\) and \(J\) and hence belong to \(I\) by self-centralization. Conversely
+\(J\) lies in that intersection. This gives an off-diagonal loss at least
+\begin{equation}\label{eq:off-diagonal}
+\sum_{i\ {\rm active}} q_i(p_i+a_i-t).
+\end{equation}
+
+\paragraph{Multiplicity at least two.} The action on each \(P_i\) normalizes the primed
+matrix algebra under commutators in~\eqref{eq:multiplicities}. Indeed every element of
+\(\mathfrak m\) acts through \(\mathfrak h_{\rm act}\). On \(R\) its commutator with a
+primed matrix is again a primed matrix, by the primed tensor action
+and~\eqref{eq:rational-action}. Restrict to the unprimed summand and
+use~\eqref{eq:joint-kernel}. Thus on \(P_i\) the action preserves the isotypic blocks and is
+a sum of actions on the two tensor factors in each. To see this directly, the derivation of
+a product of full matrix algebras fixes the central idempotents and is inner on each matrix
+algebra. Subtract an implementing matrix and use the commutant. The nilpotent image on
+\(P_i\) has dimension at most
+\[
+                    h_i\binom t2+\binom{h_i}2 .
+\]
+In fact in a tensor block the two matrices can be chosen nilpotent by opposite scalar
+shifts, since all sums of their eigenvalues are zero. Equivalently take their traceless
+representatives, then triangularize the projected nilpotent Lie algebras. Sum over the
+blocks. Hence if \(h_i=h\ge2\) in any active factor, the additional diagonal loss is at
+least \(\binom h2(t^2-1)\). Combining with~\eqref{eq:off-diagonal} gives
+\begin{equation}\label{eq:multiplicity-bound}
+\delta_{\rm abs}\ge q_i((h-1)t+a_i)+\binom h2(t^2-1)
+             \ \ge\ q_i+a_i+ht+t-2=m-2.
+\end{equation}
+For the second inequality the difference is nondecreasing in \(q_i\) and \(a_i\). At
+\(q_i=1,\ a_i=0\) it is \(\binom h2(t^2-1)-2t+1\ge0\). This
+proves~\eqref{eq:rectangle-bound} in this case. The same count applies to a primed
+multiplicity of at least two. More explicitly, apply the count in the original ambient group
+to \(\sigma^{-1}V\) in place of \(I\). Applying \(\sigma^{-1}\) to the primed description of
+the pair recovers exactly those data. This step uses no extension of \(\sigma\) to the
+ambient group.
+
+\paragraph{Multiplicity one.} It remains to consider \(h_i=h'_j=1\) in every active factor.
+By the joint idempotents these factors are matched in pairs. The dimension equality
+in~\eqref{eq:multiplicities} gives
+\begin{equation}\label{eq:full-maps}
+J=\bigoplus_{i\ {\rm active}}\operatorname{Hom}(Q_i,P_i).
+\end{equation}
+The summand of \(I/D=J\) supported at \(i\) is supported at its matched \(j\) in the primed
+description. Indeed the bracket of this input with all second inputs lies in the single
+joint output block, and the bracket has zero input kernels. The converse follows from the
+same argument with primes reversed. Comparing the dimensions of these input summands gives
+\(q_i=q'_j\) and \(a_i=a'_j\).
+
+If all active \(a_i=0\), the result is already a sum of full radicals. In each changed
+factor~\eqref{eq:joint-kernel} and~\eqref{eq:full-maps} give all maps from \(Q_i\oplus T_i\)
+into \(P_i=K_i\). In every unchanged factor we retain the original rectangle.
+
+\paragraph{The intermediate space.} Suppose \(a=a_i>0\) in one matched pair and put
+\(q=q_i\). Add the pure block \(\operatorname{Hom}(K_i/P_i,P_i)\) to the off-diagonal test
+space of~\eqref{eq:off-diagonal}. An element \(x\) of its enlarged intersection with
+\(\mathfrak m\) still belongs to \(\mathfrak u\). It acts trivially on \(I/D\),
+by~\eqref{eq:full-maps} and direct multiplication.
+
+In the primed description the action on \(I_j/D'_j\), where \(D'_j=I_j\cap D\), is a tensor
+sum on \(Q'_j\otimes T_j'^*\) and \(q'_j>0\). Thus its \(T_j'^*\)-part is scalar. On
+\(D'_j=K'_j\otimes T_j'^*\), the action of \(x\) therefore commutes with every endomorphism
+of \(T_j'^*\). The image of \(D\) lies in \(R\) by the unprimed block description.
+Projecting it to the matched output block, which is a primed submodule, gives an invariant
+subspace. In unprimed coordinates that image is \(\operatorname{im}(X)\otimes T_i^*\), where
+\(X\) is the added block. Since \(P_i\) is a simple \(\operatorname{End}(T_j'^*)\)-module,
+\(X\) is zero or has rank \(t\).
+
+If \(a<t\), the entire added block is lost. For \(a\ge t\) its loss is at least \(a+t-1\).
+Indeed the projection of the intersection to that block contains no nonzero rank-one map.
+Its projectivization avoids the Segre variety of dimension \(a+t-2\), giving the bound by
+the projective dimension theorem \cite[Chapter I, Theorem~7.2]{Ha}. These losses add
+to~\eqref{eq:off-diagonal} by taking the kernel of the new projection. For \(a\ge t\) this
+gives \(qa+a+t-1\ge q+a+2t-2=m-2\). For \(2\le a<t\) it gives \(qa+ta\ge m-2\).
+
+\paragraph{The last diagonal block.} For \(a=1\) the loss so far is \(q+t\). On the diagonal
+projection there is also a loss of at least \(\binom t2\). Indeed take \(x\in\mathfrak m\)
+whose diagonal projection is supported only on \(P_i\). The unprimed description
+\[
+ D/R=\bigoplus_s (K_s/P_s)\otimes T_s^*
+\]
+shows that \(x\) acts trivially there. The off-diagonal blocks that can act on \(K_s\) send
+it into \(P_s\), and the rectangular part commutes with \(D\). In the primed description
+this quotient includes the block \((K'_j/P'_j)\otimes T_j'^*\) with first dimension one.
+Hence the \(T_j'^*\)-action is scalar. On \(R\) the action therefore commutes with the
+primed endomorphisms on this matched block, so on \(P_i\) it is scalar and thus zero by
+nilpotence. Thus \(\rho(\mathfrak m)\) meets the strictly triangular space supported only on
+\(P_i\) in zero. This proves the additional loss and \(q+t+\binom t2\ge q+2t-1=m-2\). This
+completes~\eqref{eq:rectangle-bound}.
+
+\subsection{Returning to real rank}\label{sec:real-forms}
+
+We have \(\delta_{\rm abs}\le\delta+N_{\mathfrak g}-n\) because the positive complex root
+count of \(\mathfrak s\) is at least \(n_S^+\). Here \(\delta\le r-2\). For the split form
+\(N_{\mathfrak g}=n,\ r=m-1\). For the complex group regarded as real, \(N_{\mathfrak g}=n,\ r=m-1\)
+again, counting both complex factors. For \(\mathfrak{su}^*(m)\) with \(m=2l\),
+\(N_{\mathfrak g}-n=l,\ r=l-1\), by the quaternionic triangular model with four real
+dimensions per strict entry. In all three cases \(\delta_{\rm abs}\le m-3\). Thus every
+conjugate is a full radical, as desired.
+
+For \(\mathfrak{su}(p_0,q_0)\) the possibly large compact middle block is harmless for a
+different reason. If \(k=t\) no active factor was possible. Otherwise complex conjugation
+for the real form takes the radical of the \(k\)-plane to the radical of its Hermitian
+orthogonal \(t\)-plane \(L\). Both are in \(\mathfrak u\) and the flags are nested, so
+\(L\subset A\). In particular \(\mathfrak u\) contains every map \(A/L\to L\), extended by
+zero on \(T\).
+
+If a conjugate is changed, the space \(P\) from~\eqref{eq:joint-kernel} is invariant under
+these maps and has dimension at least \(t\). It must contain \(L\), since either it is
+contained in \(L\) and has equal dimension, or the maps take one of its vectors onto all of
+\(L\).
+
+If \(\dim P>t\), the action on \(P\) contains rank-one nilpotent maps from \(P/L\) into
+\(L\). This is impossible in the tensor action of \secref{dimensions} on \(P=T'^*\otimes
+H_{11}\) with both dimensions at least two. A nonzero nilpotent tensor sum has rank at least
+two. If one traceless part vanishes, use repetition. If both are nonzero, take the bottom
+two vectors in one Jordan string of each nilpotent traceless part. On their tensor product
+the sum has rank two. Thus \(P=L\). With one factor the matched multiplicities agree. If
+\(a>0\), every pure map \(K/P\to P\) is present, contradicting the added-block rank test
+since \(t\ge2\). Therefore \(a=0,\ h=1\) and the conjugate is a full radical. This proves
+the assertion for every real form of type A with an interior cut.
+
+\section{The remaining radicals}\label{sec:remaining}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:descent}]
+Take the maximal sum \(\mathfrak v_*\) of \secref{conjugation}. If \(\mathfrak w_*=0\) then
+\(\mathfrak v_*=\mathfrak u\) is already rational. Suppose otherwise. We describe the
+diagrams still to consider, using the ordinary absolute diagrams, once per factor when the
+complexification has two factors.
+
+\begin{itemize}
+\item In type \(A\) only the two end nodes remain, singly or together. In type \(C\) only
+the first remains, by \S\S\ref{sec:roots}--\ref{sec:spin}.
+\item In types \(B\) and \(D\) only nodes 1 and 2 can remain after the height-two and spin
+arguments, up to triality in \(D_4\). If they occur together, apply \secref{roots} at node 2
+with the pair as \(D\). The total grading has depth three. For a single \(D_4\) end node use
+the argument for a simple derived Levi below.
+\item In the exceptional diagrams of \secref{roots} the only possible remaining set is a
+singleton. These nodes are either cominuscule (highest coefficient one) or the contact mark
+with \(m=2,j_i=1\). This follows also by reading the highest roots in the finite
+calculation. Rank two was treated at the start of \secref{gradings}.
+\end{itemize}
+
+\par\smallskip\noindent\emph{A simple derived Levi.} With a single mark per factor, the real
+split center of \(L_*\) has dimension one. Indeed the Lie algebra of the complex Levi center
+has one coordinate or a conjugate pair of coordinates, and a real proper parabolic has a
+nonzero split grading. On this split line the trace on \(\mathfrak u\) is nonzero away from
+zero, by the positive radical weights and zero action on \(\mathfrak w_*\). Since \(Z\) is
+split and \(\mathfrak h\) has zero trace on \(\mathfrak u\), \(Z\) cannot be central in
+\(\mathfrak l_*\). Lemma~\ref{lem:alternative} supplies a simple factor in \(\mathfrak s\)
+with zero projection of \(\mathfrak w_*\). If the derived real Levi is simple this is
+impossible since \(\mathfrak w_*\ne0\) is unipotent and hence projects trivially to the
+central torus. A toral Levi would already give \(\mathfrak w_*=0\). This covers all the
+remaining singletons with connected deleted diagram, including the lone end marks of A. A
+conjugate pair of identical connected diagrams exchanged by real conjugation gives one real
+simple algebra here.
+
+\par\smallskip\noindent\emph{Heisenberg radicals.} The only remaining single marks with
+disconnected deleted diagrams are the contact marks of orthogonal type. Together with the
+two ends of type \(A\) they can be treated by the following argument. In each complex factor
+the radical is Heisenberg, with first layer \(E_0\) and one-dimensional center \(\mathfrak
+z_0\), of degree two. In orthogonal type this is the isotropic 2-plane model of
+\secref{roots}, with the exterior product on the two-space giving a nondegenerate
+alternating form after tensoring with the orthogonal form. For the two ends of A the blocks
+have sizes \(1,m-2,1\) and the bracket pairs a row and a column. Write \(E_0,\mathfrak z_0\)
+also for the direct sums when there are two factors. Then \(Z(\mathfrak u)=\mathfrak z_0\),
+by the centralizer argument of \secref{extension} and the zero action of the nilpotent
+projection on each central line.
+
+In the orthogonal case take for \(\mathfrak k\) the complexification of the factor found in
+Lemma~\ref{lem:alternative}. It centralizes \(\mathfrak w_*\), kills the centers, and
+satisfies \([\mathfrak k,\mathfrak u]=E_0\). Indeed in each factor the first layer is an
+irreducible Levi representation and each simple Levi ideal acts nontrivially, by
+faithfulness and generation.
+
+For type \(A\) with both ends, the derived Levi is simple when nonzero, so \(Z\) must be
+central in \(\mathfrak l_*\) since \(\mathfrak w_*\ne0\). Use \(\mathfrak k=\mathbb C Z\).
+If the two first-layer scalar weights in a factor are \(x,y\), the center has weight
+\(x+y\). In the absolutely simple case the action on the real central line has trace zero by
+lattice preservation. In general the center of \(\mathfrak u\) is rational, so the identity
+component of the algebraic closure of the acting lattice normalizer has determinant one
+there. With two copies the real split element has equal real values on the conjugate lines,
+so again \(x+y=0\). The weights cannot both be zero by faithfulness and real conjugation.
+This gives the same three properties.
+
+View \(\mathfrak k\) in \(\mathfrak h_{\rm act}\). Its conjugate \(\mathfrak k'\) still
+belongs there by~\eqref{eq:rational-action}, acts completely reducibly on \(\mathfrak u\),
+and kills \(\mathfrak z_0\). Complete reducibility follows from semisimplicity of the Lie
+algebra or from diagonalizability in the one-dimensional case. Put \(W'=[\mathfrak
+k',\mathfrak u]\). Then
+\begin{equation}\label{eq:heisenberg}
+[W',W']=\mathfrak z_0,\qquad
+           \sigma\mathfrak v_*=W'+\mathfrak z_0.
+\end{equation}
+We claim \(W'\subseteq\mathfrak v_*\). On \(E=\mathfrak v_*/\mathfrak z_0\) take the sum of
+the alternating bracket forms, choosing a coordinate on each central line. This is
+symplectic. Both \(\mathfrak k'\) and the action of \(\mathfrak u\) preserve it. Write
+\(E=E^{\mathfrak k'}\oplus M\) with \(M=\mathfrak k'E\). The summands are orthogonal and
+nondegenerate by invariance and complete reducibility.
+
+Each vector of \(M\) lifts into \([\mathfrak k',\mathfrak v_*]\subset W'\). Thus
+by~\eqref{eq:heisenberg} the action of every \(x\in W'\) on \(E\) kills \(M\). Its image is
+in \(E^{\mathfrak k'}\) by symplectic skew-adjointness, so it commutes with \(\mathfrak
+k'\). The action map \(\mathfrak u\to\operatorname{End}(E)\) is \(\mathfrak
+k'\)-equivariant. Since \(W'=\mathfrak k'W'\), its image on \(W'\) must vanish. The kernel
+is precisely \(\mathfrak v_*\) by faithfulness of the Levi on degree one. This proves the
+claim. Dimension in~\eqref{eq:heisenberg} now gives \(\sigma\mathfrak v_*=\mathfrak v_*\).
+
+The rationality criterion of \secref{conjugation} now applies in the last remaining case.
+\end{proof}
+
+\section{Proofs of the homological bounds}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Pass first to the adjoint group. If \(H_i(\Gamma;M)\ne0\) with
+\(i>n\), Theorem~\ref{thm:C} and Proposition~\ref{prop:mixed}
+give nonzero equivariant homology in degree \(i\) on the unipotent
+poset. Proposition~\ref{prop:span} and Lemma~\ref{lem:loss} give a
+lattice span \(U\) satisfying~\eqref{eq:containment} and the normalizer inequality
+\(\delta<b\le r-1\). By Lemma~\ref{lem:descent} there is a full real
+parabolic radical \(V\subseteq U\) whose Lie algebra is rational for
+the lattice \(\Gamma\cap U\). Malcev's subgroup theorem gives a uniform
+lattice \(\Gamma\cap V\) in \(V\).
+
+To return to the original group, let \(f:G\to G_{\rm ad}\) be the
+central covering onto the connected adjoint group. The connected
+lift \(\widetilde V\) maps isomorphically to \(V\) because \(V\)
+is simply connected. It has finite index in \(f^{-1}(V)\).
+Consequently \(\Gamma\cap\widetilde V\) projects to a finite-index
+subgroup of \(f(\Gamma)\cap V\), and is uniform in \(\widetilde V\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+The case \(r=1\) follows from the duality argument in \secref{conventions}. If \(r\ge2\)
+and the bound fails, Theorem~\ref{thm:B} gives a horospherical lattice
+in the adjoint image. It is indecomposable in the sense of Benoist
+and Miquel because the ambient adjoint group is real simple. Their
+arithmeticity theorem \cite{BM} implies that the Zariski-dense discrete
+image is a lattice. This contradicts infinite covolume.
+\end{proof}
+
+For example, in \(\mathrm{SL}_6(\R)\) one has \(d=20\) and \(r=5\).
+A class in degree \(16\) would give \(\delta\le3\) by~\eqref{eq:normalizer}, whereas
+a nonparabolic conjugate of an interior rectangle would require
+\(\delta_{\rm abs}=\delta\ge4\) by~\eqref{eq:rectangle-bound}. The end nodes are covered
+by \secref{remaining}. Thus degree \(16\), as well as all higher degrees, vanishes
+under the hypotheses of Theorem~\ref{thm:A}.
+
+\section{An infinite-index subgroup of a nonuniform lattice}\label{sec:counterexample}
+
+We prove Example~\ref{thm:E}. The aim is to make the four-dimensional
+unipotent rectangle and both hyperbolic planes of the derived Levi
+contribute to homology. A division algebra over \(\Q\) that splits over
+\(\R\) makes the two plane quotients compact while leaving the ambient
+quotient noncompact.
+
+Let the quaternion algebra \(D=(2,3)_{\mathbb Q}\) have generators \(i,j\) with \(i^2=2,\ j^2=3,\ ij=-ji\).
+Its norm is
+\[
+             x^2-2y^2-3z^2+6w^2.
+\]
+For a primitive integral zero, reduction modulo 3 forces \(3\mid x,y\), and division by 3
+then forces \(3\mid z,w\), impossible. Thus \(D\) is a division algebra. Over the reals it
+is split, for example by \(i=\operatorname{diag}(\sqrt2,-\sqrt2)\) and
+\(j=\left(\begin{smallmatrix}0&3\\1&0\end{smallmatrix}\right)\). Let \(\mathcal O=\mathbb Z[
+i,j]\), an order with the indicated four basis elements \(1,i,j,ij\).
+
+Use the rational group \(\mathrm{SL}_2(D)\) of reduced norm one in \(M_2(D)\). Its real
+points are \(\mathrm{SL}_4(\mathbb R)\). The arithmetic group of elements preserving the
+order lattice \(\mathcal O^2\) by left multiplication is a lattice by Borel and
+Harish-Chandra \cite{BHC}. It is nonuniform since it contains nonidentity unipotents. The
+group \(\mathcal O^1\) of norm-one units is a uniform arithmetic lattice in
+\(\mathrm{SL}_1(D)(\mathbb R)=\mathrm{SL}_2(\mathbb R)\), by the arithmetic compactness
+criterion since a division algebra has no nontrivial unipotents.
+
+The diagonal split torus \(\operatorname{diag}(t,t^{-1})\) over \(\Q\) is maximal because
+the derived group of its centralizer is \(\mathrm{SL}_1(D)^2\), which is anisotropic, and
+the connected central torus has dimension one. The ambient arithmetic group contains
+\[
+    \Pi=(\mathcal O,+)\rtimes(\mathcal O^1\times\mathcal O^1),
+          \qquad (a,b)X=aXb^{-1}.
+\]
+These are upper two-by-two block matrices with the additive group in the upper unitriangular
+block and the two norm-one factors on the diagonal. Inverses preserve the order.
+
+Intersect with a torsion-free finite-index subgroup of the ambient lattice, for instance a
+principal congruence subgroup of level three in its integral representation. This gives a
+torsion-free subgroup \(\Pi_0\) of finite index in \(\Pi\). For the congruence assertion it
+suffices to exclude matrices \(I+3^s A\) of prime order, \(s\ge1\), with \(A\) integral and
+nonzero modulo 3. Expanding the prime power gives a first nonzero term of valuation \(s\)
+for primes other than 3 and \(s+1\) for the prime 3, in either case strictly below the
+valuations of all later terms.
+
+The group \(\Pi\) is uniform in
+\[
+    L=M_2(\mathbb R)\rtimes(\mathrm{SL}_2(\mathbb R)\times
+                              \mathrm{SL}_2(\mathbb R)).
+\]
+Reduce the two diagonal coordinates into compact sets first and then reduce the additive
+coordinate modulo the order. The same uniformity holds for \(\Pi_0\). The space
+\(L/(\mathrm{SO}(2)\times\mathrm{SO}(2))\) is diffeomorphic to the product of \(\R^4\) with
+two hyperbolic planes. The action of \(\Pi_0\) is proper with trivial stabilizers, so the
+quotient is a closed aspherical manifold of dimension \(4+2+2=8\). Its top mod-two homology
+is nonzero, and its contractible cover gives the matching upper bound. Thus \(\hd\Pi_0=8\).
+
+The subgroup lies in a proper parabolic, hence cannot be a lattice in the ambient simple
+group by Borel density \cite{BD}. In particular the index in the torsion-free congruence
+lattice is infinite. The intersection with the full block radical contains a finite-index
+subgroup of \((\mathcal O,+)\), as predicted by Theorem~\ref{thm:B}. This attains the
+elementary noncompact upper bound \(d-1\) and explains why the density hypothesis cannot be
+dropped in the ambient-lattice statement.
+
+\appendix
+
+\section{Simultaneous lifting with arbitrary coefficients}\label{sec:lifting}
+
+For clarity we give a finite algebraic formulation of the coefficient
+quantifier in~\eqref{eq:hd}. It explains why one can preserve relations among
+several cycles at once, even for a group with no finite classifying space.
+
+Write \(A=\mathbb Z[\Gamma]\). Use a free resolution \(C_*\to\mathbb Z\) of right
+\(A\)-modules, with column coordinates, and left coefficient modules. For a contractible
+free cover one can use cellular chains with right action \(xg=g^{-1}x\). Write
+\(D=\partial_{n+1}\), \(B=\operatorname{im}D\).
+
+\begin{proposition} The following conditions are equivalent.
+
+\begin{enumerate}
+\item \(\hd\Gamma\le n\).
+\item \(H_{n+1}(\Gamma;M)=0\) for every \(M\).
+\item For each finite list of columns \(R=(r_1,\dots,r_l)\) in \(B\), with joint basis
+support \(I\subset C_n\) finite, there is a finite matrix \(X_R:A^I\to C_{n+1}\) such that
+\begin{equation}\label{eq:simultaneous-lift}
+D X_R R=R.
+\end{equation}
+The matrix can be extended by zero on all other basis vectors.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+
+The kernel of \(B\otimes_A M\to C_n\otimes_A M\) is \(H_{n+1}(\Gamma;M)\) by right exactness
+applied to \(C_{n+2}\to C_{n+1}\to B\to0\). Vanishing in that degree implies higher
+vanishing by taking free surjections onto coefficient modules and iterating the connecting
+isomorphisms. Given~\eqref{eq:simultaneous-lift}, any element of the kernel is a sum \(\sum
+r_j\otimes m_j\). Applying \(D X_R\) with codomain \(B\) to its zero image shows it was
+zero.
+
+Conversely define the \emph{left} module
+\[
+ M_R=\langle u_1,\ldots,u_l\mid \textstyle\sum_j R_{ij}u_j=0
+                                  \ (i\in I)\rangle_A.
+\]
+The element \(\sum r_j\otimes u_j\) is in the kernel. If it vanishes in \(B\otimes M_R\),
+right exactness for this presentation gives \(b_i\in B\) with \(r_j=\sum_i b_i R_{ij}\).
+Lift the finitely many \(b_i\) through \(D\). These are the columns of \(X_R\). In
+particular any right relation \(Ra=0\) implies \(X_R R a=0\) exactly.
+\end{proof}
+
+To see this on chains, choose \(c_j\) with \(D c_j=r_j\). The single cycle \(z_R=\sum
+c_j\otimes u_j\) represents the kernel element. If a deformation supplies a finite bounding
+chain, lift it to free generators of the presentation. Subtract its boundary from
+\((c_j)_j\). The remainder is a finite combination of the rows of relations with
+coefficients in \(C_{n+1}\). Those coefficients already give \(X_R\) after applying \(D\) to
+the equality. If the input resolution differs from the cellular resolution, compare the two
+by augmentation-preserving chain maps in both directions. Their composite is homotopic to
+the identity by the free resolution comparison theorem \cite{Br}. Transport the bounding
+chain back and add the homotopy correction on \(z_R\). All images of individual chains are
+finite sums.
+
+\paragraph{Reduction to fields.} It suffices to test all modules over \(\mathbb Q[\Gamma]\)
+and over every \(\mathbb F_p[\Gamma]\). Indeed a resolution over \(\mathbb Z[\Gamma]\)
+remains a resolution after these base changes since the integral augmented complex splits
+over \(\mathbb Z\). Vanishing above \(n\) for all field modules implies it for
+bounded-exponent primary modules by filtration and for torsion modules by directed unions of
+finite-exponent submodules and primary decomposition. A torsion-free module embeds in its
+rationalization with torsion quotient. Its exact sequence gives the same vanishing, and the
+torsion submodule sequence finishes the proof. The converse follows from the base-change
+observation.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.4em}
+\bibitem{BM}
+Y.~Benoist and S.~Miquel,
+\paper{10.1215/00127094-2019-0082}{Arithmeticity of discrete subgroups containing
+horospherical lattices},
+Duke Math. J. \textbf{169} (2020), no.~8, 1485--1539.
+
+\bibitem{BO}
+J.~Berndt and C.~Olmos,
+\paper{10.1515/crelle-2015-0060}{On the index of symmetric spaces},
+J. Reine Angew. Math. \textbf{737} (2018), 33--48.
+
+\bibitem{BD}
+A.~Borel,
+\paper{10.2307/1970150}{Density properties for certain subgroups of semi-simple groups
+without compact components},
+Ann. of Math. (2) \textbf{72} (1960), no.~1, 179--188.
+
+\bibitem{Bo}
+A.~Borel, \emph{Linear Algebraic Groups}, second ed.,
+Graduate Texts in Mathematics, vol.~126, Springer, New York, 1991.
+
+\bibitem{BHC}
+A.~Borel and Harish-Chandra,
+\paper{10.2307/1970210}{Arithmetic subgroups of algebraic groups},
+Ann. of Math. (2) \textbf{75} (1962), no.~3, 485--535.
+
+\bibitem{BS}
+A.~Borel and J.-P.~Serre,
+\paper{10.1007/BF02566134}{Corners and arithmetic groups},
+Comment. Math. Helv. \textbf{48} (1973), no.~1, 436--491.
+
+\bibitem{BT}
+A.~Borel and J.~Tits,
+\paper{10.1007/BF01404653}{\'El\'ements unipotents et sous-groupes paraboliques de groupes
+r\'eductifs. I},
+Invent. Math. \textbf{12} (1971), no.~2, 95--104.
+
+\bibitem{Bou}
+N.~Bourbaki, \emph{Lie Groups and Lie Algebras, Chapters 4--6},
+Elements of Mathematics, Springer, Berlin, 2002.
+
+\bibitem{Bredon}
+G.~E. Bredon, \emph{Sheaf Theory}, second ed.,
+Graduate Texts in Mathematics, vol.~170, Springer, New York, 1997.
+
+\bibitem{BH}
+M.~R. Bridson and A.~Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature},
+Grundlehren der mathematischen Wissenschaften, vol.~319, Springer, Berlin, 1999.
+
+\bibitem{Br}
+K.~S. Brown, \emph{Cohomology of Groups},
+Graduate Texts in Mathematics, vol.~87, Springer, New York, 1982.
+
+\bibitem{CMW}
+C.~Connell, D.~B. McReynolds and S.~Wang,
+\href{https://arxiv.org/abs/2504.18923}{\emph{Homological dimension of discrete subgroups in higher rank simple Lie groups}},
+arXiv:2504.18923, 2025, revised 2026.
+
+\bibitem{E}
+P.~B. Eberlein, \emph{Geometry of Nonpositively Curved Manifolds},
+Chicago Lectures in Mathematics, University of Chicago Press, Chicago, 1996.
+
+\bibitem{FL}
+M.~Fr\k{a}czyk and B.~Lowe,
+\href{https://arxiv.org/abs/2609.40200}{\emph{Minimal submanifolds and waists of locally symmetric spaces}},
+arXiv:2609.40200, 2026.
+
+\bibitem{Ha}
+R.~Hartshorne, \paper{10.1007/978-1-4757-3849-0}{Algebraic Geometry},
+Graduate Texts in Mathematics, vol.~52, Springer, New York, 1977.
+
+\bibitem{He}
+S.~Helgason, \emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Pure and Applied Mathematics, vol.~80, Academic Press, New York, 1978.
+
+\bibitem{Ko}
+B.~Kostant,
+\paper{10.2307/1970237}{Lie algebra cohomology and the generalized Borel--Weil theorem},
+Ann. of Math. (2) \textbf{74} (1961), no.~2, 329--387.
+
+\bibitem{Oh}
+H.~Oh,
+\paper{10.1215/S0012-7094-02-11314-3}{Uniform pointwise bounds for matrix coefficients of
+unitary representations and applications to Kazhdan constants},
+Duke Math. J. \textbf{113} (2002), no.~1, 133--192.
+
+\bibitem{XP}
+X.~Peng,
+\href{https://hexagonmath.org/2612.03171}{\emph{Integral expansion and waist inequalities on covers of higher-rank locally symmetric spaces}},
+Hexagon 2612.03171, 2026.
+
+\bibitem{Ra}
+M.~S. Raghunathan,
+\paper{10.1007/978-3-642-86426-1}{Discrete Subgroups of Lie Groups},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~68, Springer, Berlin, 1972.
+
+\bibitem{Sel}
+A.~Selberg, \emph{On discontinuous groups in higher-dimensional symmetric spaces},
+in \emph{Contributions to Function Theory}, Tata Institute of Fundamental Research,
+Bombay, 1960, 147--164.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\paper{10.5281/zenodo.25672476}{Finite-volume ends and homological dimension of discrete
+subgroups in higher real rank},
+preprint, 2026.
+
+\bibitem{WP2}
+P.~Wu and Q.~Peng,
+\paper{10.5281/zenodo.25671020}{The split \(G_2\) case of Auslander's conjecture and
+homological dimension in real rank two},
+preprint, 2026.
+\end{thebibliography}
+\end{document}
