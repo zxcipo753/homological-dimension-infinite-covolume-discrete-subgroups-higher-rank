@@ -1,6 +1,6 @@
 # Homological dimension and horospherical lattices in simple Lie groups
 
-Qian Peng and Peiwei Wu · December 28, 2026  
+Qian Peng and Peiwei Wu · December 29, 2026  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [LaTeX source](main.tex) · [Exact checks](verify.py) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/homological-dimension-infinite-covolume-discrete-subgroups-higher-rank)
