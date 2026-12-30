@@ -2,8 +2,7 @@
   "title": "Homological dimension and horospherical lattices in simple Lie groups",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-29",
-  "version": "1.0.1",
+  "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +13,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For every connected noncompact simple real Lie group G with finite center, with symmetric space X = G/K of dimension d and real rank r, and every torsion-free discrete Zariski-dense subgroup Γ < G of infinite covolume, we prove hd_ℤ(Γ) ≤ d − r for all real ranks and all real forms, including complex simple groups viewed as real groups, with arbitrary left ℤ[Γ]-module coefficients and no finite generation hypothesis. In rank at least two we show, without assuming density, that nonzero homology above d − r forces a lattice in the full unipotent radical of a proper real parabolic. The theorem of Benoist and Miquel then gives the bound in the dense case. The proof moves cycles into arbitrarily thin regions and recovers a rational parabolic radical from the action of a lattice normalizer. The bound holds for every infinite-index subgroup of a torsion-free uniform lattice. For a nonuniform ambient lattice in SL₄(ℝ) we give an infinite-index subgroup of homological dimension 8 > 6.",
+  "description": "Every torsion-free discrete Zariski-dense subgroup of infinite covolume in a connected noncompact simple real Lie group with finite center has integral homological dimension at most d − r, where d and r are the dimension and rank of its symmetric space. This holds with arbitrary module coefficients and without finite generation. The same bound holds for infinite-index subgroups of torsion-free uniform lattices. In rank at least two, for a torsion-free discrete subgroup Γ of infinite covolume, nonzero homology above d − r forces a horospherical lattice even without density. Whenever Γ contains such a lattice, the full radicals of proper real parabolics that Γ normalizes and meets in a uniform lattice have a largest member. We express the homological dimension of Γ in terms of the dimension of this radical and the discrete Levi projection of the adjoint image. In every real form, the maximum integral homological dimension among torsion-free discrete subgroups of infinite covolume meeting a maximal unipotent subgroup in a uniform lattice is d minus the number of orbits of the white nodes under color-preserving automorphisms of the absolute Dynkin diagram, ignoring Satake arrows. For real rank at least two the upper bound refines to d minus the orbit count with the largest normalized radical also marked. For linear groups this is the exact maximum for each prescribed standard radical. On connected k-fold covers of Sp(2m, R) with k > 2 and m ≥ 3, the radical of a line stabilizer cannot occur as the largest normalized radical. The proof localizes cycles in arbitrarily thin regions and uses the normalizer of a nilpotent lattice to recover a rational parabolic radical. In SL₄(ℝ) a nonuniform lattice has an infinite-index subgroup of homological dimension 8 = d − 1 > 6 = d − r.",
   "keywords": [
     "homological dimension",
     "discrete subgroups",
@@ -29,5 +28,6 @@
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }

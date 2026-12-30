@@ -3,11 +3,12 @@
 
 Python 3.8 or later. Only standard-library modules are used.
 
-Only exceptional_profiles is needed for the finite table in the proof.
-The other routines illustrate or check steps proved in the text.
+The article proves the comparisons by diagram deletion and root strings.
+These supplementary checks count roots directly and also run the full
+layer comparisons and an independent test using quadratic forms.
 No numerical approximations and no external data or network access.
 """
-from itertools import product
+from itertools import combinations, product
 from math import comb
 from collections import Counter
 from fractions import Fraction
@@ -81,6 +82,8 @@ def cartan(family, n):
         a[-1][-2] = -2
     elif family == "C":
         a[-2][-1] = -2
+    elif family == "G":
+        a[0][1] = -3
     return a
 
 
@@ -132,6 +135,60 @@ def test_profiles(roots, top, marked, i):
     return out
 
 
+def check_diagram_table(family, n, roots, top, pairing, singles):
+    # Direct root counts, independent of the diagram deletions in Section 9.
+    key = family + str(n)
+    targets = {
+        "F4": ((15,20,20,15), {4: {"14": 20}}),
+        "E6": ((16,25,29,25,16,21),
+               {2: {"15": 24},
+                3: {"12": 26, "14": 29, "16": 26, "25": 29, "45": 26, "56": 26}}),
+        "E7": ((33,47,53,50,42,27,42),
+               {3: {"16": 43, "56": 43, "67": 48},
+                4: {"15": 50, "17": 48, "26": 52, "46": 52, "57": 52}}),
+        "E8": ((78,98,106,104,97,83,57,92),
+               {4: {"17": 90},
+                5: {"16": 99, "18": 99, "67": 84, "78": 99},
+                6: {"12": 99, "15": 105, "27": 104, "57": 99, "68": 104}}),
+    }
+    c = {"F4": 1, "E6": 6, "E7": 1, "E8": 7}[key]
+    require(pairing == tuple(int(j == c) for j in range(1, n+1)), "coroot pairing")
+    dims = tuple(sum(x[j] > 0 for x in roots) for j in range(n))
+    require(sum(sorted(top)[:3]) > max(top), "at most two nodes")
+    pairs = {}
+    supports = {(i,): d for i,d in enumerate(dims)}
+    for j,k in combinations(range(n), 2):
+        ht = top[j]+top[k]
+        if ht <= max(top):
+            size = sum(x[j]+x[k] > 0 for x in roots)
+            pairs.setdefault(ht, {})[str(j+1)+str(k+1)] = size
+            supports[j,k] = size
+    require((dims,pairs) == targets[key], ("diagram table", key))
+    larger = set()
+    for node in singles:
+        i = node-1
+        for supp,size in supports.items():
+            ht = sum(top[k] for k in supp)
+            if ht > top[i] or size <= dims[i]:
+                continue
+            require(ht == top[i], "height determines the labels")
+            larger.add((node, ''.join(str(k+1) for k in supp)))
+            step = 1 if node >= c else -1
+            chain = [top]
+            for b in range(c, node+step, step):
+                y = list(chain[-1])
+                y[b-1] -= 1
+                chain.append(tuple(y))
+            require(len(set(chain)) == len(chain), "distinct witnesses")
+            require(all(x in roots and x[i] > 0 and sum(x[k] for k in supp) == ht
+                        for x in chain), "top roots in the intersection")
+            require(len(chain) == 1+sum(x[i] == ht for x in roots), "one extra root")
+    expected = {"F4": set(), "E6": set(), "E7": {(2,"4"), (2,"67")},
+                "E8": {(5,"2"), (6,"8")}}
+    require(larger == expected[key], "larger supports")
+    print(key, "| diagram dimensions checked | larger supports", sorted(larger))
+
+
 def exceptional_profiles():
     tables = [
         ("F", 4, 24, (2,3,4,2), (2,3,4), []),
@@ -155,6 +212,7 @@ def exceptional_profiles():
         pairing = tuple(dot(row, top) for row in a)
         regular = tuple(i+1 for i in range(n) if top[i] > pairing[i]+1)
         require(regular == singles, "strict singleton list")
+        check_diagram_table(family, n, roots, top, pairing, singles)
         rest = set(range(1, n+1)).difference(regular)
         for i in rest:
             require((top[i-1], pairing[i-1]) in ((1,0), (2,1)), "exceptional leftover")
@@ -175,6 +233,8 @@ def exceptional_profiles():
             depth = sum(top[i] for i in d)
             require(all(depth > pairing[i]+1 for i in d), "degree-zero extension")
             sub = [x for x in roots if any(x[i] for i in d)]
+            for j in range(n):
+                require(matrix_rank([x for x in sub if x[j] > 0]) == n, "root span")
             rows = [[x[i]*x[j] for i in range(n) for j in range(i, n)] for x in sub]
             rank = matrix_rank(rows)
             hess = quadratic_kernel(rows,n)
@@ -239,7 +299,7 @@ def classical_profiles():
     require((checks, half) == (165, 0), "classical sample count")
     print("Classical samples | %d comparisons through rank 12 | %d half-integral alternatives"
           % (checks, half))
-    # Three ambiguous labels in D. Test the two possible
+    # Three ranks with ambiguous labels in D. Test the two possible
     # signs of the final orthogonal coordinate, and compute the bracket
     # support by adding roots, with no floating-point lengths.
     for p in (6, 7, 8):
@@ -312,6 +372,11 @@ def inequalities():
     # Twice the difference in the multiplicity bound in Section 10.2.
     loss2 = 2*q*((h-1)*t+a) + h*(h-1)*(t*t-1)
     (loss2-2*(q+a+h*t+t-2)).nonnegative("multiple tensor factors")
+    a = x+1  # The intermediate space is nonzero in this argument.
+    single = 2*(q*a+t)+t*(t-1)-2*(q+a+2*t-2)
+    single.nonnegative("one-column bound")
+    require(not (single-2*(q-1)*(a-1)-(t-1)*(t-2)).data, "one-column identity")
+    # Additional estimates in the separate parameter ranges.
     a = t+x
     (q*a+a+t-1-(q+a+2*t-2)).nonnegative("rank bound a>=t")
     a = 2+x
@@ -324,7 +389,7 @@ def inequalities():
         for j in range(1, l):
             gap = comb(l,2) - (l-1) - comb(l-1-j,2) - j
             require(2*gap == j*(2*l-5-j) and gap > 0, "spin kernel")
-    print("Polynomial checks | all four type A loss estimates | spin kernel")
+    print("Polynomial checks | type A loss estimates and one-column identity | spin kernel")
 
 
 def mixed_bracket():
@@ -357,6 +422,147 @@ def mixed_bracket():
                     cases += 1
     require(cases == 6920, "matrix-unit sample count")
     print("Mixed bracket | %d matrix-unit identities" % cases)
+
+
+def determinant_samples():
+    # An independent check of the upper bound in Section 13. Sum the
+    # restricted roots of each height with multiplicity, i.e., compute
+    # log determinants on consecutive lower central quotients.
+    cases = 0
+    def check(roots, nodes, expected):
+        nonlocal cases
+        rows = {}
+        for root in roots:
+            restricted = [sum(root[i-1] for i in block) for block in nodes]
+            height = sum(restricted)
+            if not height:
+                continue
+            row = rows.setdefault(height, [0]*len(nodes))
+            for i,v in enumerate(restricted):
+                row[i] += v
+        require(matrix_rank(list(rows.values()), 103) == expected,
+                ("determinant rank mod 103", nodes))
+        if len(nodes) == expected == 2:
+            h = max(rows)
+            require(matrix_rank([rows[h],rows[h-1]]) == 2, "rank-two top layers")
+        cases += 1
+
+    def single(ids):
+        return [(i,) for i in ids]
+
+    # A block consists of white nodes with a common restriction.
+    for family,lo in zip("ABCD", (1,2,2,4)):
+        for r in range(lo,15):
+            size = {"A":r*(r+1)//2, "B":r*r, "C":r*r, "D":r*(r-1)}[family]
+            roots,_ = positive_roots(cartan(family,r),size)
+            o = {"A":(r+1)//2, "D":2 if r==4 else r-1}.get(family,r)
+            check(roots, single(range(1,r+1)), o)
+            if family == "A":
+                if r%2 and r>=3:
+                    check(roots, single(range(2,r,2)), (r+1)//4)
+                for p in range(1,(r+1)//2+1):
+                    check(roots, [tuple(sorted({i,r+1-i})) for i in range(1,p+1)], p)
+            if family == "B":
+                for p in range(1,r):
+                    check(roots, single(range(1,p+1)), p)
+            if family == "C":
+                for p in range(1,r//2+1):
+                    check(roots, single(range(2,2*p+1,2)), p)
+            if family == "D":
+                for p in range(1,r-1):
+                    check(roots, single(range(1,p+1)), p)
+                check(roots, single(range(1,r-1))+[(r-1,r)], o)
+                ends = [(r-1,r)] if r%2 else [(r,)]
+                check(roots, single(range(2,r-1,2))+ends, r//2)
+
+    extra = {
+        6: [([(1,5),(2,4),(3,),(6,)],4), ([(1,5),(6,)],2), ([(1,),(5,)],1)],
+        7: [(single([1,2,3,7]),4), (single([1,5,6]),3)],
+        8: [(single([1,5,6,7]),4)],
+        4: [([(4,)],1)],
+    }
+    for f,r,n,o in [("E",6,36,4),("E",7,63,7),("E",8,120,8),
+                    ("F",4,24,4),("G",2,6,2)]:
+        roots,_ = positive_roots(cartan(f,r),n)
+        check(roots, single(range(1,r+1)), o)
+        for nodes,num in extra.get(r,[]):
+            check(roots, nodes, num)
+    require(cases==364, "determinant sample count")
+    print("Lower central determinants | 364 marked diagrams | ranks mod 103")
+
+
+def marked_intervals():
+    # Split A8 with the third node marked a second time.
+    # Roots are intervals. Separate by height and by membership in the radical.
+    direction = (1,-1,0,1,-1,0,1,-1)
+    rows = {}
+    for left in range(8):
+        for right in range(left+1,9):
+            key = (right-left, left <= 2 < right)
+            row = rows.setdefault(key, [0]*8)
+            for i in range(left,right):
+                row[i] += 1
+    require(all(dot(row,direction)==0 for row in rows.values()), "A8 null direction")
+    require(matrix_rank(list(rows.values()),103)==7, "A8 rank lower bound")
+    print("A8 | marked node 3 | interval sums have rank 7")
+
+
+def diagram_units():
+    # Units for the diagram cycles of length two or three, Section 13.
+    require(3**2 - 2*2**2 == 1, "quadratic unit norm")
+    # Work in Z[x] / (x^3+x^2-2x-1). The substitution x -> x^2-2
+    # comes from squaring a primitive seventh root of unity.
+    def mult(a,b):
+        z = [0]*5
+        for i,u in enumerate(a):
+            for j,v in enumerate(b):
+                z[i+j] += u*v
+        for k in (4,3):
+            z[k-1] -= z[k]
+            z[k-2] += 2*z[k]
+            z[k-3] += z[k]
+        return tuple(z[:3])
+
+    def conjugate(x):
+        a,b,c = mult(x,x)
+        return a-2,b,c
+
+    x = (0,1,0)
+    y = conjugate(x)
+    z = conjugate(y)
+    one = (1,0,0)
+    require(len({x,y,z}) == 3 and conjugate(z) == x, "cubic cycle")
+    require(mult(mult(x,y),z) == one, "cubic unit norm")
+    a,b,c = (mult(t,t) for t in (x,y,z))
+    require(a != one and mult(mult(a,b),c) == one, "squared cubic unit")
+    # Multiplication by t-1 in Z[t]/(t^3-2) for the nonsplit D4 form.
+    m = ((-1,0,2), (1,-1,0), (0,1,-1))
+    a,b,c = m
+    norm = (a[0]*(b[1]*c[2]-b[2]*c[1]) - a[1]*(b[0]*c[2]-b[2]*c[0])
+            + a[2]*(b[0]*c[1]-b[1]*c[0]))
+    require(norm == 1, "mixed signature cubic unit")
+    print("Diagram units | quadratic norm | both cubic norms | cyclic cubic orbit")
+
+
+def octonions():
+    # Signed indices for 1 and the seven imaginary basis vectors.
+    table = {(1,i):i for i in range(1,9)}
+    for i in range(2,9):
+        table[i,1] = i
+        table[i,i] = -1
+    for i in range(7):
+        x,y,z = (2+(i+j)%7 for j in (0,1,3))
+        for a,b,c in ((x,y,z),(y,z,x),(z,x,y)):
+            table[a,b], table[b,a] = c,-c
+    require(len(table)==64, "octonion table")
+    def mul(a,b):
+        return (1 if a*b>0 else -1)*table[abs(a),abs(b)]
+    def bar(a):
+        return a if abs(a)==1 else -a
+    for x,y in product(range(1,9),repeat=2):
+        require(bar(mul(x,y)) == mul(bar(y),bar(x)), "reversal")
+        require(-mul(-bar(y),-bar(x)) == -bar(mul(x,y)), "EIV bracket")
+    print("Octonions | conjugation and exchanged bracket on 64 basis pairs")
 
 
 def quaternions():
@@ -401,5 +607,9 @@ if __name__ == "__main__":
     classical_profiles()
     inequalities()
     mixed_bracket()
+    determinant_samples()
+    marked_intervals()
+    diagram_units()
+    octonions()
     quaternions()
     print("PASS | exact finite and polynomial checks only")

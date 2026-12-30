@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
 message: "Please cite the accompanying article when using these calculations."
-type: dataset
+type: software
 title: "Homological dimension and horospherical lattices in simple Lie groups"
 authors:
   - family-names: "Peng"
@@ -10,8 +10,7 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
-date-released: "2026-12-29"
+date-released: "2026-12-28"
 repository-code: "https://github.com/zxcipo753/homological-dimension-infinite-covolume-discrete-subgroups-higher-rank"
 preferred-citation:
   type: article
@@ -26,5 +25,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  date-released: "2026-12-29"
+  date-released: "2026-12-28"
   url: "https://github.com/zxcipo753/homological-dimension-infinite-covolume-discrete-subgroups-higher-rank"
