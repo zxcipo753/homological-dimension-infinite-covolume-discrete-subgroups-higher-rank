@@ -24,10 +24,20 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25728616",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25729564",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/homological-dimension-infinite-covolume-discrete-subgroups-higher-rank",
-      "relation": "isSupplementTo",
+      "relation": "isSupplementedBy",
       "scheme": "url"
     }
   ],
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
